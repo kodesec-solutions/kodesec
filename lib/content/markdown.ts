@@ -163,6 +163,24 @@ function rehypeHarden() {
   };
 }
 
+/**
+ * ```mermaid fences become <pre class="kd-mermaid" data-mermaid="1">source</pre>; the browser-side
+ * <MermaidRenderer /> draws them as SVG. Without JS the diagram source stays readable as text.
+ * Runs before syntax highlighting so Shiki never touches them.
+ */
+function rehypeMermaid() {
+  return (tree: HRoot) => {
+    visit(tree, "element", (node: Element) => {
+      if (node.tagName !== "pre") return;
+      const code = node.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
+      const classes = ((code?.properties?.className as string[] | undefined) ?? []).map(String);
+      if (!code || !classes.includes("language-mermaid")) return;
+      node.properties = { className: ["kd-mermaid"], dataMermaid: "1" };
+      node.children = [{ type: "text", value: code.children.map(textOf).join("") }];
+    });
+  };
+}
+
 function rehypeToc(toc: TocItem[]) {
   return () => (tree: HRoot) => {
     visit(tree, "element", (node: Element) => {
@@ -192,6 +210,7 @@ export async function renderMarkdown(markdown: string): Promise<RenderedMarkdown
     .use(remarkEmbeds)
     .use(remarkRehype)
     .use(rehypeHarden)
+    .use(rehypeMermaid)
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, {
       behavior: "append",

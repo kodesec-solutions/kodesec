@@ -33,6 +33,13 @@ describe("renderMarkdown", () => {
     expect(html).not.toContain("javascript:");
   });
 
+  it("turns mermaid fences into diagram placeholders", async () => {
+    const { html } = await renderMarkdown("```mermaid\nflowchart LR\n  A --> B\n```");
+    expect(html).toContain("kd-mermaid");
+    expect(html).toContain("A --> B");
+    expect(html).not.toContain("language-mermaid");
+  });
+
   it("builds a table of contents from h2/h3", async () => {
     const { toc } = await renderMarkdown("## First\n\ntext\n\n### Sub part\n\n## Second");
     expect(toc).toEqual([

@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import TopBar from "@/components/layout/TopBar";
 import Footer from "@/components/layout/Footer";
 import VideoFacade from "@/components/content/VideoFacade";
+import MermaidRenderer from "@/components/content/MermaidRenderer";
 import SceneEffects from "@/components/effects/SceneEffects";
 import JsonLd from "@/components/JsonLd";
 import { THEME_SCRIPT } from "@/components/theme/theme";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         {site.analytics.ga4Id && <GoogleAnalytics gaId={site.analytics.ga4Id} />}
         <VideoFacade />
+        <MermaidRenderer />
         <SceneEffects />
       </body>
     </html>

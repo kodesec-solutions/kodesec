@@ -172,3 +172,20 @@
 [data-theme="light"] .kd-prose .markdown-alert-important:not([data-theme="dark"] *) { --a: #7e22ce; }
 [data-theme="light"] .kd-prose .markdown-alert-warning:not([data-theme="dark"] *) { --a: #8f5806; }
 [data-theme="light"] .kd-prose .markdown-alert-caution:not([data-theme="dark"] *) { --a: #c62828; }
+
+/* ---------------------------------------------------------------- mermaid diagrams */
+.kd-prose pre.kd-mermaid {
+  margin: 2em 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-fg-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre;
+  text-align: center;
+}
+.kd-prose pre.kd-mermaid[data-rendered="1"] { white-space: normal; }
+.kd-prose pre.kd-mermaid svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }

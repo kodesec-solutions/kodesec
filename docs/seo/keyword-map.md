@@ -26,6 +26,7 @@ because we have no verified data yet: fill the `GSC` column from Search Console 
 | `/blog/pathao-data-breach-2026` | Pathao data breach | Pathao 19 million | News | |
 | `/blog/github-rce-cve-2026-3854-git-push-exploit` | CVE-2026-3854 | GitHub RCE git push | News | |
 | `/blog/php2shell-critical-php-rce-cve-2026-109618-109619` | PHP2Shell | CVE-2026-109618 | News | |
+| `/blog/sap-security-architecture-business-guide` | SAP security | SAP GRC, SAP segregation of duties, S/4HANA security, SAP risk and compliance | Informational | |
 | `/blog/vercel-oauth-breach` | Vercel OAuth breach | Vercel April 2026 incident | News | |
 
 ## Rules

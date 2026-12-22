@@ -8,10 +8,11 @@ import { Toc } from "@/components/content/Toc";
 import { PostCard } from "@/components/blog/PostCard";
 import { AuthorBox } from "@/components/blog/AuthorBox";
 import JsonLd from "@/components/JsonLd";
-import { getMember, getPost, getPosts, slugify } from "@/lib/content/loaders";
+import { getMember, getPost, getPosts, getService, slugify } from "@/lib/content/loaders";
 import { readingTime, renderMarkdown } from "@/lib/content/markdown";
 import { formatDate } from "@/lib/format";
-import { articleLd, breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { articleLd, breadcrumbLd, buildMetadata, faqLd } from "@/lib/seo";
+import { extractFaq } from "@/lib/content/faq";
 import { Section } from "@/components/ui/Section";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,6 +34,9 @@ export async function generateMetadata({ params }: Props) {
     type: "article",
     publishedTime: p.date,
     modifiedTime: p.updated ?? p.date,
+    authors: p.authors.map((a) => getMember(a)?.name ?? a),
+    section: p.category,
+    tags: p.tags,
   });
 }
 
@@ -42,10 +46,14 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const { html, toc } = await renderMarkdown(post.body);
   const authors = post.authors.map(getMember).filter((m) => !!m);
+  const faq = extractFaq(post.body);
+  const overlap = (p: { tags: string[]; category: string }) =>
+    p.tags.filter((t) => post.tags.includes(t)).length * 2 + (p.category === post.category ? 1 : 0);
   const related = getPosts()
-    .filter((p) => p.slug !== post.slug && p.category === post.category)
-    .concat(getPosts().filter((p) => p.slug !== post.slug && p.category !== post.category))
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => overlap(b) - overlap(a))
     .slice(0, 3);
+  const services = post.relatedServices.map((s) => getService(s)).filter((s) => !!s);
 
   return (
     <>
@@ -57,6 +65,7 @@ export default async function PostPage({ params }: Props) {
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
           articleLd(post),
+          ...(faq.length >= 2 ? [faqLd(faq)] : []),
         ]}
       />
       <header className="relative isolate overflow-hidden pb-12 pt-32 md:pt-40">
@@ -114,6 +123,20 @@ export default async function PostPage({ params }: Props) {
         <aside className="hidden lg:col-span-4 lg:block">
           <div className="sticky top-28 space-y-6">
             <Toc items={toc} className="max-h-[55vh] overflow-y-auto pr-2" />
+            {services.length > 0 && (
+              <nav aria-label="Related services" className="card p-6">
+                <p className="eyebrow">Related services</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {services.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`} className="text-fg-2 hover:text-fg">
+                        {s.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
             <div className="card overflow-hidden p-6">
               <p className="eyebrow">Kodesec</p>
               <p className="mt-4 font-semibold text-fg">Worried about the same risk?</p>

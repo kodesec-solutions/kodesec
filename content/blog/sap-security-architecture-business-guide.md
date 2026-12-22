@@ -2,7 +2,8 @@
 title: 'SAP Security Explained: Architecture, GRC and How to Protect Your Business Backbone'
 slug: sap-security-architecture-business-guide
 description: SAP runs the money, the supply chain and the people data of the world's largest companies. This guide explains what SAP is, how it is built and implemented, and how to secure it end to end, including GRC, risk and compliance.
-seoTitle: 'SAP Security Guide: Architecture, GRC, Risk & Compliance'
+seoTitle: 'SAP Security Guide: Architecture, GRC & Compliance'
+seoDescription: 'How SAP is built and how to secure it: architecture, S/4HANA, roles and SoD, GRC, risk, compliance, patching and cloud. A plain-English guide for leaders.'
 date: '2026-12-21'
 updated: '2026-12-21'
 authors:
@@ -18,6 +19,9 @@ tags:
 cover: /blog/sap-security-architecture-business-guide/cover.png
 coverAlt: 'SAP Security Explained: Architecture, GRC and How to Protect Your Business Backbone'
 featured: false
+relatedServices:
+- cybersecurity
+- cloud
 draft: false
 ---
 
@@ -965,25 +969,25 @@ At KodeSec, we help businesses understand and reduce exactly this kind of risk, 
 
 ## Frequently Asked Questions
 
-`What is SAP security in simple terms?`
+### What is SAP security in simple terms?
 SAP security means protecting your SAP systems so that only the right people can use them, the data stays safe and the business keeps running without disruption.
 
-`What is the difference between SAP HANA and SAP S/4HANA?`
+### What is the difference between SAP HANA and SAP S/4HANA?
 SAP HANA is the in-memory database. S/4HANA is the ERP application suite built to run on it. S/4HANA is the successor to SAP ECC.
 
-`What is GRC in SAP?`
+### What is GRC in SAP?
 GRC is Governance, Risk and Compliance: a suite of tools and practices for managing access, detecting segregation of duties conflicts, controlling emergency access, monitoring controls and supporting audits.
 
-`What is segregation of duties (SoD)?`
+### What is segregation of duties (SoD)?
 It is a control that stops one person from holding conflicting powers, such as both creating and paying a vendor, which reduces the risk of fraud and undetected error.
 
-`How often does SAP release security patches?`
+### How often does SAP release security patches?
 Monthly, on SAP Patch Day, which falls on the second Tuesday of each month.
 
-`Is SAP security the same as SAP Basis?`
+### Is SAP security the same as SAP Basis?
 No. SAP Basis covers system administration and performance. SAP security focuses on protecting roles, authorizations, configuration, data and compliance, though the two teams must work closely together.
 
-`If we move to RISE with SAP, does SAP handle all our security?`
+### If we move to RISE with SAP, does SAP handle all our security?
 No. SAP and the cloud provider secure the infrastructure and platform, but you remain responsible for user access, data access, application configuration and logs, and application threat detection and response.
 
 ## References

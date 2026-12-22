@@ -26,6 +26,9 @@ export function buildMetadata(opts: {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
   noindex?: boolean;
 }): Metadata {
   // A page that sets its own `openGraph` replaces the root one, so the default card has to be set here.
@@ -42,7 +45,15 @@ export function buildMetadata(opts: {
       ...(opts.title ? { title: `${opts.title} | Kodesec` } : {}),
       description: opts.description,
       images,
-      ...(opts.publishedTime ? { publishedTime: opts.publishedTime, modifiedTime: opts.modifiedTime } : {}),
+      ...(opts.publishedTime
+        ? {
+            publishedTime: opts.publishedTime,
+            modifiedTime: opts.modifiedTime,
+            ...(opts.authors?.length ? { authors: opts.authors } : {}),
+            ...(opts.section ? { section: opts.section } : {}),
+            ...(opts.tags?.length ? { tags: opts.tags } : {}),
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -173,6 +184,9 @@ export function articleLd(post: Post) {
     image: post.cover ? abs(post.cover) : abs("/opengraph-image"),
     articleSection: post.category,
     keywords: post.tags.join(", "),
+    inLanguage: "en",
+    wordCount: post.body.trim().split(/\s+/).filter(Boolean).length,
+    isPartOf: { "@id": `${SITE_URL}/blog#blog` },
   };
 }
 

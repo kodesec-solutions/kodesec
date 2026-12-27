@@ -18,7 +18,7 @@ type RoleGroup = { group: string; roles: string[] };
 
 const OTHER = "Something else";
 
-export default function ApplyForm({ email, options }: { email: string; options: RoleGroup[] }) {
+export default function ApplyForm({ email, options, attachments }: { email: string; options: RoleGroup[]; attachments: boolean }) {
   const [role, setRole] = useState(options[0]?.roles[0] ?? OTHER);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -26,6 +26,7 @@ export default function ApplyForm({ email, options }: { email: string; options: 
   const [shrunk, setShrunk] = useState<CompressResult | null>(null);
   const [compressing, setCompressing] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [noAttachment, setNoAttachment] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   /** Puts a file on the real input, so it still rides along in the FormData. */
@@ -103,10 +104,27 @@ export default function ApplyForm({ email, options }: { email: string; options: 
     data.append("access_key", key);
     data.append("subject", `Careers: ${applied}`);
     setStatus("sending");
-    try {
+    const post = async (body: FormData) => {
       // no headers — the browser sets the multipart boundary itself
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
-      const json = await res.json();
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      return (await res.json()) as { success?: boolean; message?: string };
+    };
+    try {
+      let json = await post(data);
+
+      // the attachment plan can lapse — send the application anyway rather than losing it
+      if (!json.success && /pro feature|file upload/i.test(json.message ?? "") && data.has("attachment")) {
+        data.delete("attachment");
+        data.append("cv_note", "CV could not be attached — ask the candidate to reply with it.");
+        json = await post(data);
+        if (json.success) {
+          setStatus("sent");
+          setNoAttachment(true);
+          form.reset();
+          setFile(null);
+          return;
+        }
+      }
       if (!json.success) throw new Error(json.message || "Something went wrong.");
       setStatus("sent");
       form.reset();
@@ -129,6 +147,11 @@ export default function ApplyForm({ email, options }: { email: string; options: 
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-fg-2">
           It lands in the founders&apos; inbox, not an applicant tracking system. If there is a fit you will hear from one of them.
         </p>
+        {noAttachment && (
+          <p className="mx-auto mt-4 max-w-sm text-caption leading-relaxed text-warn">
+            Your CV could not be attached. Please reply to the confirmation, or email it to {email}.
+          </p>
+        )}
       </div>
     );
   }
@@ -193,10 +216,18 @@ export default function ApplyForm({ email, options }: { email: string; options: 
           <input name="experience" placeholder="e.g. 3" inputMode="numeric" className={cn(field, "mt-2")} />
         </label>
         <label className="block sm:col-span-2">
-          <span className="text-sm text-fg-2">Links to your work</span>
+          <span className="text-sm text-fg-2">
+            {attachments ? "Links to your work" : "Link to your CV and your work"}
+            {!attachments && <span className="text-fg-3"> — Drive, Dropbox, LinkedIn, GitHub</span>}
+          </span>
           <input
             name="links"
-            placeholder="Writeups, GitHub, CVEs, CTF profile, LinkedIn — or a link to your CV"
+            required={!attachments}
+            placeholder={
+              attachments
+                ? "Writeups, GitHub, CVEs, CTF profile, LinkedIn — or a link to your CV"
+                : "A link we can open: your CV, plus any writeups, GitHub or CTF profile"
+            }
             className={cn(field, "mt-2")}
           />
         </label>
@@ -214,6 +245,7 @@ export default function ApplyForm({ email, options }: { email: string; options: 
         </label>
       </div>
 
+      {attachments && (
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -298,6 +330,7 @@ export default function ApplyForm({ email, options }: { email: string; options: 
           className="sr-only"
         />
       </label>
+      )}
 
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 

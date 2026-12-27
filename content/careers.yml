@@ -9,6 +9,11 @@ media: /media/careers/terminal.svg
 photo:
   image: /assets/careers/team-dhaka-office.webp
   alt: The Kodesec team in the Dhaka office
+# Web3Forms rejects file uploads on the free plan ("You are trying to use a Pro feature").
+# While this is false the form asks for a CV link. Upgrade the Web3Forms account, flip this to
+# true, and the uploader — with in-browser PDF compression — comes straight back.
+attachments: false
+
 hiring:
   open: false
   note: We have no open roles right now. That is not a polite no — when something opens it will be posted here first, and we keep the speculative applications we receive.

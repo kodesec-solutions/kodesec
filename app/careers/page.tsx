@@ -95,12 +95,16 @@ export default function CareersPage() {
             <SectionHeading
               eyebrow="Apply"
               title="Send it straight to the founders"
-              lead="Attach your CV or paste a link to your work. It arrives as an email in our inbox — no portal, no account, no screening tool in between."
+              lead={
+                c.attachments
+                  ? "Attach your CV or paste a link to your work. It arrives as an email in our inbox — no portal, no account, no screening tool in between."
+                  : "Send us a link to your CV and your work. It arrives as an email in our inbox — no portal, no account, no screening tool in between."
+              }
             />
             <ul className="mt-8 space-y-3">
               {[
                 "Read by a founder, not a filter",
-                "Your CV is attached to the email",
+                c.attachments ? "Your CV is attached to the email" : "One link to your CV is all we need",
                 "Speculative applications are kept and revisited",
               ].map((p) => (
                 <li key={p} className="flex items-center gap-3 text-sm text-fg-2">
@@ -113,7 +117,7 @@ export default function CareersPage() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <ApplyForm email={c.email} options={c.applyOptions} />
+            <ApplyForm email={c.email} options={c.applyOptions} attachments={c.attachments} />
           </div>
         </div>
       </Section>

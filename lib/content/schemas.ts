@@ -207,6 +207,8 @@ export const careersSchema = z.object({
   media: mediaPath,
   /** Hero backdrop: a real photo of the team, not stock. */
   photo: z.object({ image: localPath, alt: z.string() }),
+  /** Web3Forms only accepts attachments on its Pro plan — false asks for a CV link instead. */
+  attachments: z.boolean().default(false),
   hiring: z.object({ open: z.boolean(), note: z.string() }),
   /** Office and team photos. Empty until the team adds them, and the section stays hidden. */
   gallery: z.array(z.object({ image: localPath, alt: z.string(), caption: z.string().optional() })).default([]),

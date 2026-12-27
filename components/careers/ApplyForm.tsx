@@ -1,11 +1,14 @@
 "use client";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
-import { ArrowRight, Check, ChevronDown, FileText, UploadCloud, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, FileText, Loader2, UploadCloud, X } from "lucide-react";
+import { compressPdf, type CompressResult } from "@/lib/pdf/compress";
 import { cn } from "@/lib/utils";
 
 /** Web3Forms caps attachments, so anything larger has to come in as a link. */
 const MAX_CV_BYTES = 1024 * 1024;
+
+const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
 
 /**
  * Application form → Web3Forms, including the CV as an attachment on the email.
@@ -20,25 +23,59 @@ export default function ApplyForm({ email, options }: { email: string; options: 
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [shrunk, setShrunk] = useState<CompressResult | null>(null);
+  const [compressing, setCompressing] = useState(false);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  function takeFile(f: File | undefined) {
+  /** Puts a file on the real input, so it still rides along in the FormData. */
+  function attach(f: File) {
+    if (!inputRef.current) return;
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    inputRef.current.files = dt.files;
+  }
+
+  async function takeFile(f: File | undefined) {
     if (!f) return;
     setFile(f);
+    setShrunk(null);
     setError("");
-    if (f.size > MAX_CV_BYTES) setError("That CV is over 1 MB. Compress it, or paste a link to it above instead.");
+
+    if (f.size <= MAX_CV_BYTES) return;
+
+    const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    if (!isPdf) {
+      setError("That file is over 1 MB and only PDFs can be compressed here. Export it as a PDF, or paste a link above.");
+      return;
+    }
+
+    setCompressing(true);
+    try {
+      const result = await compressPdf(f, MAX_CV_BYTES);
+      if (result.bytes > MAX_CV_BYTES) {
+        setError("We could not get this under 1 MB. Paste a link to it above instead and leave the file empty.");
+        setFile(result.file);
+        attach(result.file);
+      } else {
+        setFile(result.file);
+        setShrunk(result);
+        attach(result.file);
+      }
+    } catch {
+      setError("That PDF could not be read. Try exporting it again, or paste a link above.");
+    } finally {
+      setCompressing(false);
+    }
   }
 
   function onDrop(e: DragEvent<HTMLLabelElement>) {
     e.preventDefault();
     setDragging(false);
     const dropped = e.dataTransfer.files?.[0];
-    if (!dropped || !inputRef.current) return;
-    const dt = new DataTransfer();
-    dt.items.add(dropped);
-    inputRef.current.files = dt.files;
-    takeFile(dropped);
+    if (!dropped) return;
+    attach(dropped);
+    void takeFile(dropped);
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -190,19 +227,37 @@ export default function ApplyForm({ email, options }: { email: string; options: 
         <span className="relative flex h-14 w-14 shrink-0 items-center justify-center">
           <span aria-hidden="true" className="kd-drop-ring absolute inset-0 rounded-2xl border border-brand/40" />
           <span className="kd-drop-doc flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-brand">
-            {file ? <FileText className="h-5 w-5" /> : <UploadCloud className="h-5 w-5" />}
+            {compressing ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : file ? (
+              <FileText className="h-5 w-5" />
+            ) : (
+              <UploadCloud className="h-5 w-5" />
+            )}
           </span>
         </span>
 
         <span className="min-w-0 flex-1">
-          {file ? (
+          {compressing ? (
+            <>
+              <span className="block text-sm font-medium text-fg">Compressing your CV…</span>
+              <span className="mt-1 block text-caption text-fg-3">Shrinking it below 1 MB so it can travel with the email.</span>
+            </>
+          ) : file ? (
             <>
               <span className="flex items-center gap-2 text-sm font-medium text-fg">
                 <Check className="h-4 w-4 shrink-0 text-brand" />
                 <span className="truncate">{file.name}</span>
               </span>
               <span className="mt-1 block text-caption text-fg-3">
-                {(file.size / 1024).toFixed(0)} KB · attached to the email we receive
+                {shrunk ? (
+                  <>
+                    {kb(shrunk.originalBytes)} → <span className="text-brand">{kb(shrunk.bytes)}</span>
+                    {shrunk.rasterised ? " · pages re-rendered as images to fit" : " · compressed, text kept"}
+                  </>
+                ) : (
+                  <>{kb(file.size)} · attached to the email we receive</>
+                )}
               </span>
             </>
           ) : (
@@ -210,7 +265,9 @@ export default function ApplyForm({ email, options }: { email: string; options: 
               <span className="block text-sm font-medium text-fg">
                 Drop your CV here <span className="text-fg-3">or click to choose</span>
               </span>
-              <span className="mt-1 block text-caption text-fg-3">PDF or Word, under 1 MB. Larger than that, paste a link above.</span>
+              <span className="mt-1 block text-caption text-fg-3">
+                PDF or Word. Anything over 1 MB is compressed here in your browser before it is sent.
+              </span>
             </>
           )}
         </span>
@@ -223,6 +280,7 @@ export default function ApplyForm({ email, options }: { email: string; options: 
               e.preventDefault();
               if (inputRef.current) inputRef.current.value = "";
               setFile(null);
+              setShrunk(null);
               setError("");
             }}
             className="btn btn-icon shrink-0"
@@ -236,7 +294,7 @@ export default function ApplyForm({ email, options }: { email: string; options: 
           type="file"
           name="attachment"
           accept=".pdf,.doc,.docx"
-          onChange={(e) => takeFile(e.target.files?.[0])}
+          onChange={(e) => void takeFile(e.target.files?.[0])}
           className="sr-only"
         />
       </label>
@@ -246,8 +304,8 @@ export default function ApplyForm({ email, options }: { email: string; options: 
       {status === "error" && <p className="text-sm text-danger">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status === "sending"} className="btn btn-primary">
-          {status === "sending" ? "Sending…" : "Send application"} <ArrowRight className="h-4 w-4" />
+        <button type="submit" disabled={status === "sending" || compressing} className="btn btn-primary">
+          {status === "sending" ? "Sending…" : compressing ? "Compressing…" : "Send application"} <ArrowRight className="h-4 w-4" />
         </button>
         <p className="text-caption text-fg-3">
           Goes straight to {email}. We do not run it through a screening tool.

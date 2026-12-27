@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -14,10 +16,16 @@ import { HINT_SCRIPT } from "@/components/home/reviews-hint-key";
 import { getSite } from "@/lib/content/loaders";
 import { SITE_URL, organizationLd, websiteLd } from "@/lib/seo";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+// Self-hosted on purpose: next/font/google downloads at build time, and a build box that cannot
+// reach fonts.gstatic.com fails the whole build. These ship with the repo instead.
+const sans = GeistSans;
+const mono = GeistMono;
 
-const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", weight: ["700"], display: "swap" });
+const hand = localFont({
+  src: [{ path: "./fonts/caveat-700.woff2", weight: "700", style: "normal" }],
+  variable: "--font-caveat",
+  display: "swap",
+});
 
 const site = getSite();
 

@@ -19,6 +19,7 @@
     "@calcom/embed-react": "^1.5.3",
     "@next/third-parties": "^16.3.2",
     "clsx": "^2.1.1",
+    "geist": "^1.10.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.16.0",
     "mermaid": "^13.0.0",

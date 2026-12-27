@@ -1,10 +1,10 @@
-import { getAcademy, getCategories, getOwaspTopics, getPage, getPosts, getServices } from "@/lib/content/loaders";
+import { getAcademy, getCategories, getOwaspTopics, getPage, getPosts, getServices, getSolutions } from "@/lib/content/loaders";
 import { SITE_URL } from "@/lib/seo";
 
 export type SitemapEntry = { path: string; lastmod?: string };
 
 /** One sitemap per content type, listed in the index at /sitemap.xml. */
-export const SITEMAPS = ["pages", "services", "academy", "blog"] as const;
+export const SITEMAPS = ["pages", "services", "solutions", "academy", "blog"] as const;
 export type SitemapName = (typeof SITEMAPS)[number];
 
 const latest = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d).sort().at(-1);
@@ -24,6 +24,7 @@ export function sitemapEntries(name: SitemapName): SitemapEntry[] {
         { path: "/book" },
         { path: "/contact" },
         { path: "/about" },
+        { path: "/careers" },
         { path: "/privacy-policy", lastmod: getPage("privacy-policy")?.data.updated },
         { path: "/terms-of-service", lastmod: getPage("terms-of-service")?.data.updated },
       ];
@@ -32,6 +33,8 @@ export function sitemapEntries(name: SitemapName): SitemapEntry[] {
         { path: "/services" },
         ...getServices().flatMap((s) => [{ path: `/services/${s.slug}` }, ...s.subservices.map((sub) => ({ path: `/services/${s.slug}/${sub.slug}` }))]),
       ];
+    case "solutions":
+      return [{ path: "/solutions" }, ...getSolutions().map((x) => ({ path: `/solutions/${x.slug}` }))];
     case "academy":
       return [
         { path: "/academy", lastmod: latestLesson },

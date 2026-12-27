@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
+import { ACCENT, type Accent } from "@/components/services/accent";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
-export type NavChild = { label: string; href: string; description: string; icon: string; badge?: string };
+export type NavLeaf = { label: string; href: string; icon: string; badge?: string };
+export type NavChild = { label: string; href: string; description: string; icon: string; badge?: string; accent?: Accent; items?: NavLeaf[] };
 export type NavItem = { label: string; href: string; children?: NavChild[]; footer?: { label: string; href: string }; highlight?: boolean };
 
 export default function HeaderClient({ items, offset = 0 }: { items: NavItem[]; offset?: number }) {
@@ -97,41 +99,60 @@ export default function HeaderClient({ items, offset = 0 }: { items: NavItem[]; 
                 </button>
                 <div
                   className={cn(
-                    "absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-3 transition-all duration-200",
-                    open === item.label ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
+                    // the panel is exactly as wide as its columns need, never wider
+                    "kd-mega fixed left-1/2 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ease-out",
+                    open === item.label ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0",
                   )}
+                  style={{ top: "calc(var(--hdr-top, 0px) + 3.5rem)" }}
                 >
-                  <div className="overflow-hidden rounded-2xl border border-line-2 bg-bg-2/95 p-2 shadow-2xl backdrop-blur-xl">
-                    <ul className="grid grid-cols-2 gap-1">
-                      {item.children.map((c) => (
-                        <li key={c.href}>
-                          <Link
-                            href={c.href}
-                            className="group flex gap-3 rounded-xl p-3 transition-colors hover:bg-tint/[0.04]"
-                          >
-                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line-2 bg-surface text-brand transition-colors group-hover:border-brand/40">
-                              <Icon name={c.icon} className="h-4 w-4" />
-                            </span>
-                            <span>
-                              <span className="flex items-center gap-2 text-sm font-medium text-fg">
-                                {c.label}
-                                {c.badge && <span className="chip h-5 px-1.5 text-eyebrow">{c.badge}</span>}
+                  <div className="overflow-hidden rounded-3xl border border-line-2 bg-bg-2/95 shadow-2xl backdrop-blur-xl">
+                    <div className="flex gap-px bg-line">
+                      {item.children.map((c) => {
+                        const a = ACCENT[c.accent ?? "emerald"];
+                        return (
+                          <div key={c.href} className="flex min-w-0 flex-1 basis-[19rem] flex-col bg-bg-2 p-5">
+                            <Link href={c.href} className="group/head block">
+                              <span className="flex items-center gap-2.5">
+                                <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", a.head)}>
+                                  <Icon name={c.icon} className="h-4 w-4" />
+                                </span>
+                                <span className="text-sm font-semibold text-fg">{c.label}</span>
+                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-fg-3 transition-transform group-hover/head:translate-x-0.5" />
                               </span>
-                              <span className="mt-0.5 block text-xs leading-relaxed text-fg-3">{c.description}</span>
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    {item.footer && (
-                      <Link
-                        href={item.footer.href}
-                        className="mt-1 flex items-center justify-between rounded-xl border-t border-line px-3 py-3 text-xs text-fg-2 hover:text-fg"
-                      >
-                        {item.footer.label}
-                        <ArrowRight className="h-3.5 w-3.5" />
+                              <span className="mt-2 block text-caption leading-relaxed text-fg-3">{c.description}</span>
+                            </Link>
+                            <ul className="mt-4 space-y-0.5 border-t border-line pt-3">
+                              {(c.items ?? []).map((leaf) => (
+                                <li key={leaf.href}>
+                                  <Link
+                                    href={leaf.href}
+                                    className="group/leaf flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-tint/[0.05]"
+                                  >
+                                    <Icon name={leaf.icon} className={cn("h-3.5 w-3.5 shrink-0 opacity-60 transition-opacity group-hover/leaf:opacity-100", a.text)} />
+                                    <span className="text-caption leading-snug text-fg-2 transition-colors group-hover/leaf:text-fg">{leaf.label}</span>
+                                    {leaf.badge && <span className="chip h-4 shrink-0 px-1.5 text-eyebrow">{leaf.badge}</span>}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-5 py-3.5">
+                      <Link href={item.href} className="flex items-center gap-2 text-caption text-fg-2 transition-colors hover:text-fg">
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                        All services
                       </Link>
-                    )}
+                      {item.footer && (
+                        <Link href={item.footer.href} className="text-caption text-fg-3 transition-colors hover:text-fg">
+                          {item.footer.label}
+                        </Link>
+                      )}
+                      <Link href="/book" className="btn btn-primary btn-sm">
+                        Book a scoping call <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -186,14 +207,27 @@ export default function HeaderClient({ items, offset = 0 }: { items: NavItem[]; 
                 {item.label}
               </Link>
               {item.children && (
-                <ul className="mt-3 space-y-1 border-l border-line pl-4">
-                  {item.children.map((c) => (
-                    <li key={c.href}>
-                      <Link href={c.href} className="block py-1.5 text-sm text-fg-2 hover:text-fg">
-                        {c.label}
-                      </Link>
-                    </li>
-                  ))}
+                <ul className="mt-3 space-y-4 border-l border-line pl-4">
+                  {item.children.map((c) => {
+                    const a = ACCENT[c.accent ?? "emerald"];
+                    return (
+                      <li key={c.href}>
+                        <Link href={c.href} className="flex items-center gap-2 py-1 text-sm font-medium text-fg">
+                          <Icon name={c.icon} className={cn("h-4 w-4", a.text)} />
+                          {c.label}
+                        </Link>
+                        <ul className="mt-1 space-y-0.5">
+                          {(c.items ?? []).map((leaf) => (
+                            <li key={leaf.href}>
+                              <Link href={leaf.href} className="block py-1 text-caption text-fg-3 hover:text-fg">
+                                {leaf.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>

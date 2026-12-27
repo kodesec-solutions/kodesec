@@ -24,10 +24,22 @@ v2 is being built on the **`v2` branch**. `master` still deploys the old v1 site
 
 ## What the site is
 
-kodesec.com is the site of **Kodesec Solutions**, a founder-led security and engineering firm in Dhaka. It has:
-5 service categories with 31 sub-service pages (`/services`, `/services/<category>`, `/services/<category>/<sub>`, Aikido-style), pricing that always leads to booking (`/pricing` → `/book`), a Cal.com booking
+kodesec.com is the site of **Kodesec Solutions**, a founder-led cybersecurity firm in Dhaka. It has:
+4 security pillars with 32 sub-service pages (`/services`, `/services/<pillar>`, `/services/<pillar>/<sub>`, Aikido-style), pricing that always leads to booking (`/pricing` → `/book`), a Cal.com booking
 page, a contact form (Web3Forms), a **blog** (`/blog`), and a free **PortSwigger-style Academy** (`/academy`),
 which is lessons only, with no labs.
+
+The four pillars mirror Aikido's Code / Cloud / Attack / Protect split, named for search demand:
+**Offensive Security** (`offensive-security`), **Application Security** (`application-security`),
+**Cloud & Infrastructure Security** (`cloud-security`) and **Defence & Response** (`defence-response`).
+Everything the firm used to sell as non-security work (software development, cloud delivery, DevOps, QA) now
+appears in a security framing inside those pillars — secure development, secure cloud architecture, DevSecOps,
+security regression testing — and the retired URLs 301 to their successors.
+
+**Solutions** (`/solutions`, `content/solutions/`) is the demand-side view of the same work, Aikido's Industries
+and Use Cases split: 5 industries (fintech, health tech, SaaS, e-commerce, logistics) and 5 situations (launch,
+security questionnaires, compliance, breach, AI features). Each page maps to service pages via its `services`
+field, which `validate-content` checks resolves.
 
 ## Stack
 
@@ -36,6 +48,9 @@ which is lessons only, with no labs.
   (`lib/content/loaders.ts`), rendered by one unified pipeline (`lib/content/markdown.ts`): GFM, GitHub alerts,
   Shiki highlighting, heading anchors and TOC, YouTube/Loom embeds from a bare URL on its own line. **Raw HTML in content
   is dropped by design.**
+- SEO/AEO: every service and solution carries an `answer` — a 40-60 word reply to the one question that page
+  exists for, rendered as an H2 question plus answer and emitted as `FAQPage` JSON-LD so assistants can quote it.
+  `validate-content` fails outside 35-75 words. `app/llms.txt` lists every service, solution, lesson and post.
 - SEO: `docs/seo/keyword-map.md` (one query per URL), `scripts/validate-seo.mjs`, `scripts/indexnow.mjs`, `lib/seo.ts` (`buildMetadata` + JSON-LD builders), `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt`,
   `app/blog/rss.xml`, `app/opengraph-image.tsx`.
 - Fonts: Geist and Geist Mono. Icons: lucide-react (brand icons live in `components/ui/Icon.tsx` because lucide v1 dropped them).

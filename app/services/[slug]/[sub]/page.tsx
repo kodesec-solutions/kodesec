@@ -7,8 +7,11 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Faq } from "@/components/ui/Faq";
 import { Icon } from "@/components/ui/Icon";
+import { StackLogo } from "@/components/ui/StackLogo";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { ServiceMedia } from "@/components/services/ServiceMedia";
+import { ServiceFlow } from "@/components/services/ServiceFlow";
+import { AnswerBlock } from "@/components/services/AnswerBlock";
 import { ACCENT } from "@/components/services/accent";
 import JsonLd from "@/components/JsonLd";
 import { getServices, getSubService } from "@/lib/content/loaders";
@@ -69,7 +72,7 @@ export default async function SubServicePage({ params }: Props) {
               itemListElement: sub.offerings.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o } })),
             },
           },
-          ...(s.faq.length ? [faqLd(s.faq)] : []),
+          faqLd([...(sub.answer ? [{ question: `What is ${sub.title.toLowerCase()}?`, answer: sub.answer }] : []), ...s.faq]),
         ]}
       />
 
@@ -111,6 +114,8 @@ export default async function SubServicePage({ params }: Props) {
         </div>
       </section>
 
+      {sub.answer && <AnswerBlock question={`What is ${sub.title.toLowerCase()}?`} answer={sub.answer} accent={s.accent} />}
+
       {/* ------------------------------------------------ problems we solve */}
       {sub.problems.length > 0 && (
         <Section className="border-t border-line">
@@ -144,6 +149,18 @@ export default async function SubServicePage({ params }: Props) {
           </ul>
         </div>
       </Section>
+
+      {/* ------------------------------------------------ where this sits in the chain */}
+      {s.flow && (
+        <Section className="border-t border-line">
+          <SectionHeading
+            eyebrow="How it connects"
+            title={s.flow.title}
+            lead={sub.flowStage ? `${sub.title} acts on the ${sub.flowStage.toLowerCase()} stage, highlighted below.` : s.flow.lead}
+          />
+          <ServiceFlow flow={s.flow} accent={s.accent} highlight={sub.flowStage} />
+        </Section>
+      )}
 
       {/* ------------------------------------------------ process */}
       {s.process.length > 0 && (
@@ -202,7 +219,8 @@ export default async function SubServicePage({ params }: Props) {
           <SectionHeading eyebrow="Technologies" title="Tools & platforms" />
           <ul className="mt-8 flex flex-wrap gap-2">
             {s.technologies.map((t) => (
-              <li key={t} className="rounded-full border border-line-2 px-4 py-2 text-sm text-fg-2">
+              <li key={t} className="flex items-center gap-2 rounded-full border border-line-2 px-4 py-2 text-sm text-fg-2">
+                <StackLogo name={t} className="h-4 w-4 shrink-0" />
                 {t}
               </li>
             ))}

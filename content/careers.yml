@@ -1,0 +1,106 @@
+# /careers. While `hiring.open` is false the page shows no vacancies — it exists so the right people
+# know what we look for and can introduce themselves before a role is posted.
+# When a role opens: set hiring.open to true and add an entry to openRoles.
+intro:
+  title: We hire slowly, and we read every email
+  lead: Kodesec is a small, founder-led security team. We would rather wait for the right engineer than fill a seat, so this page is honest about where we are — and about the work we expect to be hiring for.
+email: careers@kodesec.com
+media: /media/careers/terminal.svg
+photo:
+  image: /assets/careers/team-dhaka-office.webp
+  alt: The Kodesec team in the Dhaka office
+hiring:
+  open: false
+  note: We have no open roles right now. That is not a polite no — when something opens it will be posted here first, and we keep the speculative applications we receive.
+# Office and team photos. Drop files in public/assets/careers/ and add them here — the section
+# appears automatically. TODO(team): add real photos; do not use stock imagery.
+gallery: []
+
+# The dropdown on the application form. Add or remove freely — "Something else" must stay last,
+# because picking it reveals the "tell us the role" field.
+applyOptions:
+  - group: Offensive security
+    roles:
+      - Web & API Penetration Tester
+      - Network & Active Directory Penetration Tester
+      - Mobile Application Penetration Tester
+      - Red Team Operator
+      - Vulnerability Researcher
+  - group: Application security
+    roles:
+      - Secure Code Reviewer (white-box)
+      - SAP Security Engineer
+      - DevSecOps Engineer
+      - AI & LLM Security Engineer
+      - Supply Chain Security Engineer
+  - group: Cloud & infrastructure
+    roles:
+      - Cloud Security Engineer (AWS / Azure / GCP)
+      - Kubernetes & Container Security Engineer
+      - Infrastructure as Code Security Engineer
+  - group: Defence & response
+    roles:
+      - Detection & Response Engineer
+      - Incident Responder
+      - Malware Analyst
+      - Security Automation Engineer
+  - group: Advisory & other
+    roles:
+      - Security Consultant (GRC, SOC 2, ISO 27001)
+      - Security Researcher & Technical Writer
+      - Internship or university placement
+      - Something else
+
+lookFor:
+  - title: You test by hand, not by button
+    description: Tools are a starting point. We look for people who read the application, form a theory about how it can be abused, and then prove it — the kind of finding that never appears in a scan.
+  - title: You can write it down
+    description: Half of this job is the report. A finding nobody can reproduce, or an explanation a CTO cannot act on, is worth very little. Clear writing is not a bonus skill here.
+  - title: You chain things
+    description: Three low-severity issues that combine into an account takeover matter more than a wall of medium findings. We look for the instinct to keep pulling the thread.
+  - title: You say what you do not know
+    description: Security work is full of pressure to sound certain. We would much rather hear "the logs do not support that conclusion" than a confident guess that turns out wrong.
+  - title: You care how the fix lands
+    description: Our engagements end with a fix and a re-test, not a PDF. We look for people who can sit with a developer and work out what is actually shippable.
+futureRoles:
+  - title: Web & API Penetration Tester
+    icon: Globe
+    focus: Offensive Security
+    description: Manual testing of web applications and the APIs behind them — authentication, access control and the business logic that tools cannot interpret.
+    signals: [Public writeups, CVEs or disclosed findings, Bug bounty or CTF history, Burp Suite beyond the scanner tab]
+  - title: Active Directory & Network Penetration Tester
+    icon: Network
+    focus: Offensive Security
+    description: Internal and external network work — AD attack paths, lateral movement and privilege escalation in estates that have grown for a decade.
+    signals: [Lab or production AD experience, BloodHound and the thinking behind it, Comfort with detection and evasion trade-offs]
+  - title: White-box Tester & Secure Code Reviewer
+    icon: FileCode2
+    focus: Application Security
+    description: Reading source to find what black-box testing misses — authorisation logic, tenancy enforcement and the assumptions a framework quietly makes.
+    signals: [Strong in at least one language you have shipped in, Can explain a vulnerability class from the code up, Patience for long functions]
+  - title: SAP Security Engineer
+    icon: Building2
+    focus: Application Security
+    description: Securing SAP estates — roles and authorisations, segregation of duties, interface and transport security, and the custom ABAP nobody has reviewed.
+    signals: [Hands-on SAP authorisation experience, Familiarity with GRC or S/4HANA security, Audit or compliance exposure]
+  - title: Cloud & Kubernetes Security Engineer
+    icon: Container
+    focus: Cloud Security
+    description: Reviewing and hardening cloud estates — IAM, infrastructure as code, cluster configuration and the attack paths between them.
+    signals: [Terraform you have written and maintained, Real cluster operations experience, CIS benchmarks applied with judgement]
+  - title: Detection & Response Engineer
+    icon: Activity
+    focus: Defence & Response
+    description: Building detection that catches attacker behaviour rather than noise, writing the runbooks, and investigating when something real happens.
+    signals: [Detection rules you have tuned in production, MITRE ATT&CK used as a working tool, Incident experience with evidence handling]
+faq:
+  - question: You say there are no roles. Should I still write?
+    answer: Yes, if the work genuinely interests you. We keep speculative applications and go back to them first when something opens. Please do not send a bulk-mailed CV — tell us what you have actually done.
+  - question: Do you take interns or junior engineers?
+    answer: Occasionally, and only when we have the capacity to supervise properly. Security work done without review is a liability for a client, so we will not take someone on unless a senior engineer has real time to spend on them.
+  - question: Are roles remote?
+    answer: The team is based in Dhaka and works with clients in the UK and across Europe. Some engagements need people on site. Tell us where you are and we will be straight about whether it can work.
+  - question: What should I send?
+    answer: A short note about the work you are proud of and links to evidence — a blog post, a disclosure, a tool, a CTF profile or a repository. Certifications are welcome but they are not what we read first.
+  - question: Do you reply to everyone?
+    answer: We read everything. We cannot promise a reply to every message, but if there is a plausible fit you will hear from one of the founders rather than from a template.

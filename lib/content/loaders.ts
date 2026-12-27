@@ -5,6 +5,7 @@ import YAML from "yaml";
 import type { z } from "zod";
 import {
   blogSchema,
+  careersSchema,
   lessonSchema,
   moduleSchema,
   owaspBusinessSchema,
@@ -13,9 +14,11 @@ import {
   pricingSchema,
   serviceSchema,
   siteSchema,
+  solutionSchema,
   teamSchema,
   trackSchema,
   type BlogFrontmatter,
+  type Careers,
   type LessonFrontmatter,
   type Module,
   type OwaspBusiness,
@@ -23,6 +26,7 @@ import {
   type Pricing,
   type ServiceFrontmatter,
   type Site,
+  type SolutionFrontmatter,
   type TeamMember,
   type Track,
 } from "./schemas";
@@ -83,7 +87,9 @@ export function getPage(slug: string) {
 
 export const getTeam = (): TeamMember[] =>
   cached("team", () =>
-    listFiles(path.join(CONTENT_DIR, "team"), ".yml").map((f) => readYaml(f, teamSchema)),
+    listFiles(path.join(CONTENT_DIR, "team"), ".yml")
+      .map((f) => readYaml(f, teamSchema))
+      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)),
   );
 
 export const getPeople = () => getTeam().filter((m) => m.kind === "person");
@@ -113,6 +119,24 @@ export function getSubService(serviceSlug: string, subSlug: string) {
   const sub = service?.subservices.find((x) => x.slug === subSlug);
   return service && sub ? { service, sub } : null;
 }
+
+export const getCareers = (): Careers => cached("careers", () => readYaml(path.join(CONTENT_DIR, "careers.yml"), careersSchema));
+
+// ---------------------------------------------------------------- solutions
+
+export type Solution = SolutionFrontmatter & { body: string };
+
+export const getSolutions = (): Solution[] =>
+  cached("solutions", () =>
+    listFiles(path.join(CONTENT_DIR, "solutions"), ".md")
+      .map((f) => {
+        const { data, body } = readMarkdown(f, solutionSchema);
+        return { ...data, body };
+      })
+      .sort((a, b) => a.order - b.order),
+  );
+
+export const getSolution = (slug: string) => getSolutions().find((s) => s.slug === slug);
 
 // ---------------------------------------------------------------- blog
 

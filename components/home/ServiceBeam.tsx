@@ -15,11 +15,10 @@ import { Icon } from "@/components/ui/Icon";
 export type BeamService = { slug: string; title: string; tagline: string; icon: string };
 
 const FIXES: Record<string, string[]> = {
-  cybersecurity: ["Manual penetration testing", "Attack paths closed & re-tested"],
-  "software-development": ["Secure-by-default engineering", "Pentested before launch"],
-  cloud: ["AWS · Azure · GCP", "Secure, cost-optimised cloud"],
-  devops: ["Terraform · Kubernetes · CI/CD", "Monitoring from day one"],
-  "quality-assurance": ["Manual + automated testing", "API & mobile testing"],
+  "offensive-security": ["Manual testing, not scanning", "Every fix re-tested free"],
+  "application-security": ["Code, dependencies & secrets", "Fixes arrive as pull requests"],
+  "cloud-security": ["AWS · Azure · GCP · Kubernetes", "Attack paths, not checklists"],
+  "defence-response": ["Runtime, bot & endpoint defence", "Detection mapped to ATT&CK"],
 };
 
 // Funnel geometry in a 1000 x 1000 box stretched over the stage (non-scaling strokes).
@@ -187,7 +186,7 @@ export default function ServiceBeam({ services }: { services: BeamService[] }) {
             <span className="hidden sm:block">{n} practices · all engagements re-tested</span>
           </div>
 
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
               <li
                 key={s.slug}

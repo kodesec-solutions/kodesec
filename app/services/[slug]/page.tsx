@@ -9,6 +9,9 @@ import { Faq } from "@/components/ui/Faq";
 import { Prose } from "@/components/content/Prose";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { ServiceMedia } from "@/components/services/ServiceMedia";
+import { ServiceFlow } from "@/components/services/ServiceFlow";
+import { AnswerBlock } from "@/components/services/AnswerBlock";
+import { StackLogo } from "@/components/ui/StackLogo";
 import { ACCENT } from "@/components/services/accent";
 import JsonLd from "@/components/JsonLd";
 import { getService, getServices } from "@/lib/content/loaders";
@@ -45,7 +48,7 @@ export default async function ServicePage({ params }: Props) {
         data={[
           breadcrumbLd([{ name: "Services", path: "/services" }, { name: s.title, path: `/services/${s.slug}` }]),
           serviceLd(s),
-          ...(s.faq.length ? [faqLd(s.faq)] : []),
+          faqLd([...(s.answer ? [{ question: `What is ${s.title.toLowerCase()}?`, answer: s.answer }] : []), ...s.faq]),
         ]}
       />
 
@@ -80,15 +83,18 @@ export default async function ServicePage({ params }: Props) {
         {/* stack row, like Aikido's logo strip */}
         <div className="container-kd relative mt-16">
           <p className="text-center font-mono text-eyebrow uppercase tracking-[0.16em] text-fg-3">Tools & platforms we work with</p>
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             {s.technologies.map((t) => (
-              <li key={t} className="text-base font-semibold tracking-tight text-fg-3/90">
+              <li key={t} className="flex items-center gap-2 text-base font-semibold tracking-tight text-fg-3/90">
+                <StackLogo name={t} className="h-5 w-5 shrink-0 opacity-90" />
                 {t}
               </li>
             ))}
           </ul>
         </div>
       </section>
+
+      {s.answer && <AnswerBlock question={`What is ${s.title.toLowerCase()}?`} answer={s.answer} accent={s.accent} />}
 
       {/* ------------------------------------------------ alternating feature rows */}
       <Section className="py-16 md:py-24">
@@ -108,6 +114,14 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </div>
       </Section>
+
+      {/* ------------------------------------------------ the chain this practice runs along */}
+      {s.flow && (
+        <Section className="border-t border-line">
+          <SectionHeading eyebrow="How it connects" title={s.flow.title} lead={s.flow.lead} />
+          <ServiceFlow flow={s.flow} accent={s.accent} />
+        </Section>
+      )}
 
       {/* ------------------------------------------------ all sub-services (tinted grid) */}
       <Section id="services" className="scroll-mt-24 border-t border-line">

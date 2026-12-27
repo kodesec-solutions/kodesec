@@ -305,8 +305,8 @@ engine), and **authority/backlinks** (earned, never bought).
   and reviewed quarterly. Built with the `claude-seo:seo-cluster` / `seo-plan` skills plus the free Google Search
   Console and Keyword Planner.
 - **Topic clusters (hub and spoke):**
-  - Each service hub (e.g. `/services/cybersecurity`) links to focused landing pages, such as web app pentest,
-    API pentest, network/AD pentest, cloud config review, secure SDLC, and Playwright QA.
+  - Each pillar hub (e.g. `/services/offensive-security`) links to focused landing pages, such as web app pentest,
+    API pentest, network/AD pentest, cloud config review, secure code review and DevSecOps.
   - Each landing page links to related Academy lessons and blog posts, and those link back.
 - **The Academy is the SEO engine.** Evergreen, deep "how X works / how to test / how to fix" lessons attract
   links and long-tail traffic (the same model PortSwigger uses). Each lesson ends with a relevant service CTA.

@@ -139,4 +139,4 @@ Combined with a protected `main` that requires this check, broken code can't be 
 - [ ] Secret scanning, push protection and Dependabot are on
 
 > [!TIP]
-> Setting up pipelines, branch rules and secure deployments for a team? That's what our [DevOps services](/services/devops) cover.
+> Setting up pipelines, branch rules and secure deployments for a team? That's what our [DevSecOps services](/services/application-security/devsecops-implementation) cover.

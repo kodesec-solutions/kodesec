@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseVideoUrl } from "../lib/content/markdown";
 import {
-  getAcademy, getAllLessons, getPage, getPosts, getPricing, getServices, getSite, getTeam, slugify,
+  getAcademy, getAllLessons, getCareers, getPage, getPosts, getPricing, getServices, getSite, getSolutions, getTeam, slugify,
 } from "../lib/content/loaders";
 
 const errors: string[] = [];
@@ -27,6 +27,8 @@ const site = load("site.yml", getSite);
 load("pricing.yml", getPricing);
 const team = load("team", getTeam) ?? [];
 const services = load("services", getServices) ?? [];
+const solutions = load("solutions", getSolutions) ?? [];
+const careers = load("careers.yml", getCareers);
 const posts = load("blog", getPosts) ?? [];
 const tracks = load("academy", getAcademy) ?? [];
 const lessons = tracks.length ? getAllLessons() : [];
@@ -37,9 +39,10 @@ const serviceSlugs = new Set(services.map((s) => s.slug));
 
 // ---- every internal route that exists, for link checking
 const routes = new Set<string>([
-  "/", "/services", "/pricing", "/book", "/contact", "/about", "/academy", "/blog", "/privacy-policy", "/terms-of-service",
+  "/", "/services", "/solutions", "/pricing", "/book", "/contact", "/about", "/careers", "/academy", "/blog", "/privacy-policy", "/terms-of-service",
   ...services.map((s) => `/services/${s.slug}`),
   ...services.flatMap((s) => s.subservices.map((sub) => `/services/${s.slug}/${sub.slug}`)),
+  ...solutions.map((s) => `/solutions/${s.slug}`),
   ...posts.map((p) => `/blog/${p.slug}`),
   ...posts.map((p) => `/blog/category/${slugify(p.category)}`),
   ...tracks.map((t) => t.href),
@@ -117,6 +120,35 @@ for (const s of services) {
   const subs = s.subservices.map((x) => x.slug);
   if (new Set(subs).size !== subs.length) errors.push(`${where}: duplicate sub-service slug`);
 }
+const WORDS = (t: string) => t.trim().split(/\s+/).length;
+for (const s of solutions) {
+  const where = `content/solutions/${s.slug}.md`;
+  checkBody(s.body, where);
+  if (!fs.existsSync(path.join(PUBLIC, s.media))) errors.push(`${where}: media not found: ${s.media}`);
+  for (const ref of s.services) {
+    if (!routes.has(ref)) errors.push(`${where}: unknown service "${ref}"`);
+  }
+  const words = WORDS(s.answer);
+  if (words < 35 || words > 75) warnings.push(`${where}: answer is ${words} words (answer engines quote 40-60 best)`);
+  if (!/\?$/.test(s.question)) warnings.push(`${where}: question should end with a question mark`);
+}
+for (const s of services) {
+  if (!s.answer) {
+    warnings.push(`content/services/${s.slug}.md: no \`answer\` — add a 40-60 word direct answer for answer engines`);
+    continue;
+  }
+  const words = WORDS(s.answer);
+  if (words < 35 || words > 75) warnings.push(`content/services/${s.slug}.md: answer is ${words} words (aim 40-60)`);
+}
+
+if (careers?.hiring.open && careers.openRoles.length === 0) {
+  errors.push("careers.yml: hiring.open is true but openRoles is empty — the page would claim roles that do not exist");
+}
+if (careers && !careers.hiring.open && careers.openRoles.length > 0) {
+  warnings.push("careers.yml: openRoles are listed but hiring.open is false — they will not be shown");
+}
+for (const t of team) checkImage(t.image, `content/team/${t.slug}.yml`);
+
 if (site) {
   checkImage(site.film.poster, "site.yml film.poster");
   const vid = path.join(PUBLIC, site.film.video);
@@ -142,6 +174,6 @@ if (site && !site.booking.calLink) warnings.push("site.yml: booking.calLink is e
 for (const w of warnings) console.warn(`⚠ ${w}`);
 for (const e of errors) console.error(`✖ ${e}`);
 console.log(
-  `\n${posts.length} posts · ${lessons.length} lessons in ${tracks.length} tracks · ${services.length} services · ${team.length} authors — ${errors.length} error(s), ${warnings.length} warning(s)`,
+  `\n${posts.length} posts · ${lessons.length} lessons in ${tracks.length} tracks · ${services.length} services · ${solutions.length} solutions · ${team.length} authors — ${errors.length} error(s), ${warnings.length} warning(s)`,
 );
 process.exit(errors.length ? 1 : 0);

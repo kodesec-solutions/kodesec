@@ -349,3 +349,100 @@ html.theme-anim, html.theme-anim * { transition: background-color 0.25s ease, bo
 .kd-card:is(button):hover { border-color: var(--color-brand); transform: translate(var(--x), calc(var(--y) - 14px)) rotate(var(--r)); }
 @media (prefers-reduced-motion: reduce) { .kd-card { transition: none; } }
 
+
+/* service flow: a travelling dashed rail behind the stage cards, horizontal from xl, vertical below */
+.kd-flow-rail {
+  position: absolute;
+  left: 1.75rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-image: repeating-linear-gradient(180deg, rgb(var(--brand-rgb) / 0.5) 0 8px, transparent 8px 20px);
+  animation: kd-flow-run-y 1.6s linear infinite;
+}
+@media (min-width: 1280px) {
+  .kd-flow-rail {
+    left: 0;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background-image: repeating-linear-gradient(90deg, rgb(var(--brand-rgb) / 0.5) 0 8px, transparent 8px 20px);
+    animation: kd-flow-run-x 1.6s linear infinite;
+  }
+}
+@keyframes kd-flow-run-x { to { background-position-x: 20px; } }
+@keyframes kd-flow-run-y { to { background-position-y: 20px; } }
+@media (prefers-reduced-motion: reduce) { .kd-flow-rail { animation: none; } }
+
+/* careers: the CV dropzone — marching dashes, a document that bobs, a ring that pulses on drag */
+.kd-drop { position: relative; isolation: isolate; transition: background-color 0.25s, transform 0.25s; }
+.kd-drop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background-image: repeating-linear-gradient(90deg, rgb(var(--brand-rgb) / 0.55) 0 10px, transparent 10px 24px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: kd-ants 1.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes kd-ants { to { background-position-x: 24px; } }
+.kd-drop[data-over="true"] { transform: scale(1.01); background-color: rgb(var(--brand-rgb) / 0.08); }
+.kd-drop[data-over="true"]::before { animation-duration: 0.5s; }
+.kd-drop-doc { animation: kd-bob 2.6s ease-in-out infinite; }
+@keyframes kd-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.kd-drop-ring { animation: kd-drop-ping 2.6s ease-out infinite; }
+@keyframes kd-drop-ping { 0% { transform: scale(0.9); opacity: 0.5; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kd-drop::before, .kd-drop-doc, .kd-drop-ring { animation: none; }
+}
+
+/* careers hero: feather the photo into the black frame so its edges never show as a hard line */
+@media (min-width: 768px) {
+  .kd-hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 32%),
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 32%),
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* about: founder cards — a brand glow that wakes on hover, and a portrait that gains colour */
+.kd-lead {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, box-shadow 0.35s;
+}
+.kd-lead::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgb(var(--brand-rgb) / 0.55), transparent 45%, rgb(var(--brand-rgb) / 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.kd-lead:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 80px -40px rgb(var(--brand-rgb) / 0.55);
+}
+.kd-lead:hover::after { opacity: 1; }
+.kd-lead-photo { filter: grayscale(0.55) contrast(1.05); transition: filter 0.45s, transform 0.45s; }
+.kd-lead:hover .kd-lead-photo { filter: grayscale(0); transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .kd-lead, .kd-lead-photo { transition: none; }
+  .kd-lead:hover { transform: none; }
+}

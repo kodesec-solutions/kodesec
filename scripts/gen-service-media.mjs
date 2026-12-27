@@ -255,24 +255,6 @@ function deployTerm(a) {
   return svg(560, 400, body, css);
 }
 
-function cost(a) {
-  const hi = [220, 190, 240, 210, 230, 200, 215];
-  const lo = [150, 120, 130, 110, 100, 95, 90];
-  let body = `<rect x="28" y="28" width="504" height="344" rx="14" fill="${C.panel}" stroke="${C.line}"/>
-<text x="52" y="64" font-size="15" font-weight="600" fill="${C.text}">Monthly cloud spend</text>
-<g class="save"><rect x="382" y="44" width="126" height="28" rx="14" fill="${a}" opacity="0.16"/><text x="445" y="63" text-anchor="middle" class="m" font-size="12" font-weight="700" fill="${a}">−38% / month</text></g>`;
-  for (let i = 0; i < 7; i++) {
-    const x = 74 + i * 64;
-    body += `<g transform="translate(${x} 330)"><rect class="bar b${i}" x="0" y="-${hi[i]}" width="36" height="${hi[i]}" rx="6" fill="${a}" style="--lo:${(lo[i] / hi[i]).toFixed(3)}"/></g>`;
-    body += `<text x="${x + 18}" y="352" text-anchor="middle" class="m" font-size="10" fill="${C.muted}">${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"][i]}</text>`;
-  }
-  let css = `.bar{transform-box:fill-box;transform-origin:bottom;animation:s 6s infinite}.save{opacity:0;animation:v 6s infinite}
-@keyframes s{0%,15%{transform:scaleY(1);opacity:.55}45%,85%{transform:scaleY(var(--lo));opacity:1}100%{transform:scaleY(1);opacity:.55}}
-@keyframes v{0%,40%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}`;
-  for (let i = 0; i < 7; i++) css += `.b${i}{animation-delay:${(i * 0.08).toFixed(2)}s}`;
-  return svg(560, 400, body, css);
-}
-
 function iac(a) {
   const code = ['module "network" {', '  source = "./vpc"', '  cidr   = "10.0.0.0/16"', "}", "", 'module "cluster" {', '  source  = "./eks"', "  nodes   = 3", "}"];
   let body = `<rect x="28" y="28" width="250" height="344" rx="14" fill="#050807" stroke="${C.line}"/>`;
@@ -371,7 +353,7 @@ function hero({ a, crumb, title, tabs, stats, rows }) {
   });
   body += `<text x="198" y="58" class="m" font-size="11" fill="${C.muted}">${esc(crumb)}</text>
 <text x="198" y="88" font-size="19" font-weight="600" fill="${C.text}">${esc(title)}</text>`;
-  tabs.forEach((t, i) => (body += `<text x="${198 + i * 92}" y="122" font-size="12" fill="${i === 0 ? a : C.muted}">${t}</text>`));
+  tabs.forEach((t, i) => (body += `<text x="${198 + i * 92}" y="122" font-size="12" fill="${i === 0 ? a : C.muted}">${esc(t)}</text>`));
   body += `<line x1="198" y1="132" x2="672" y2="132" stroke="${C.line}"/><line x1="198" y1="132" x2="262" y2="132" stroke="${a}" stroke-width="2"/>`;
   // progress
   body += `<rect x="198" y="148" width="474" height="56" rx="12" fill="${C.panel2}" stroke="${C.line}"/>
@@ -381,7 +363,7 @@ function hero({ a, crumb, title, tabs, stats, rows }) {
   // stats
   stats.forEach(([k, v], i) => {
     const x = 198 + i * 160;
-    body += `<rect x="${x}" y="218" width="150" height="70" rx="12" fill="${C.panel2}" stroke="${C.line}"/><text x="${x + 16}" y="244" class="m" font-size="10.5" fill="${C.muted}">${k}</text><text x="${x + 16}" y="274" font-size="22" font-weight="700" fill="${C.text}">${v}</text>`;
+    body += `<rect x="${x}" y="218" width="150" height="70" rx="12" fill="${C.panel2}" stroke="${C.line}"/><text x="${x + 16}" y="244" class="m" font-size="10.5" fill="${C.muted}">${esc(k)}</text><text x="${x + 16}" y="274" font-size="22" font-weight="700" fill="${C.text}">${esc(v)}</text>`;
   });
   // rows
   rows.forEach(([t, sev, c], i) => {
@@ -408,7 +390,6 @@ const files = {
   architecture: architecture(ACCENT.violet),
   "cloud-map": cloudMap(ACCENT.sky),
   deploy: deployTerm(ACCENT.sky),
-  cost: cost(ACCENT.sky),
   iac: iac(ACCENT.amber),
   k8s: k8s(ACCENT.amber),
   observability: observability(ACCENT.amber),
@@ -424,37 +405,305 @@ const files = {
   }),
   "code-hero": hero({
     a: ACCENT.violet,
-    crumb: "Project › payments-platform",
-    title: "Secure build: Payments platform",
-    tabs: ["Overview", "Milestones", "Security", "Releases"],
-    stats: [["Milestone", "4 / 6"], ["Test coverage", "87%"], ["Open vulns", "0"]],
-    rows: [["Threat model approved", "DONE", C.green], ["Checkout flow · code review", "DONE", C.green], ["Pre-launch pentest scheduled", "NEXT", ACCENT.violet]],
+    crumb: "Code review › payments-platform",
+    title: "Code & supply chain: payments-platform",
+    tabs: ["Overview", "Findings", "Dependencies", "Secrets"],
+    stats: [["Reviewed", "41k LOC"], ["Reachable CVEs", "7"], ["Secrets found", "3"]],
+    rows: [["Tenant check missing on /exports", "HIGH", C.red], ["Live Stripe key in git history", "HIGH", C.red], ["lodash 4.17.11 · prototype pollution", "MED", C.amber]],
   }),
   "cloud-hero": hero({
     a: ACCENT.sky,
     crumb: "Cloud › acme-production",
-    title: "AWS production environment",
-    tabs: ["Overview", "Resources", "Costs", "Alerts"],
-    stats: [["Resources", "142"], ["Monthly cost", "−38%"], ["Uptime", "99.98%"]],
-    rows: [["Public S3 bucket made private", "FIXED", C.green], ["Oversized RDS instance right-sized", "SAVED", ACCENT.sky], ["Root account MFA enforced", "FIXED", C.green]],
+    title: "Posture review: AWS production",
+    tabs: ["Overview", "Findings", "Attack paths", "Identities"],
+    stats: [["Resources", "142"], ["Public paths", "4"], ["Over-privileged", "19"]],
+    rows: [["S3 customer-exports readable by any role", "HIGH", C.red], ["EC2 role can assume prod-admin", "HIGH", C.red], ["Root account MFA enforced", "FIXED", C.green]],
   }),
-  "devops-hero": hero({
+  "defence-hero": hero({
     a: ACCENT.amber,
-    crumb: "Platform › eks-prod",
-    title: "Kubernetes platform: eks-prod",
-    tabs: ["Overview", "Pipelines", "Clusters", "Alerts"],
-    stats: [["Deploys / day", "24"], ["Lead time", "12m"], ["Failed deploys", "0"]],
-    rows: [["api · v2.14.0 deployed", "LIVE", C.green], ["Terraform plan · 3 changes", "REVIEW", ACCENT.amber], ["Node pool scaled 3 → 6", "AUTO", ACCENT.amber]],
-  }),
-  "qa-hero": hero({
-    a: ACCENT.rose,
-    crumb: "QA › release 3.2",
-    title: "Release 3.2 · regression run",
-    tabs: ["Overview", "Test runs", "Devices", "Bugs"],
-    stats: [["Tests", "642"], ["Passed", "639"], ["Devices", "18"]],
-    rows: [["Checkout fails on iOS 16 Safari", "HIGH", C.red], ["API returns 500 on empty cart", "MED", C.amber], ["638 other tests passed", "PASS", C.green]],
+    crumb: "Defence › acme-prod",
+    title: "Detection coverage & response",
+    tabs: ["Overview", "Detections", "Coverage", "Runbooks"],
+    stats: [["ATT&CK covered", "64%"], ["Blocked / 24h", "1.2k"], ["Open alerts", "2"]],
+    rows: [["Credential stuffing blocked on /login", "BLOCKED", C.green], ["New admin role created off-hours", "ALERT", ACCENT.amber], ["Container spawned shell · T1059", "ALERT", ACCENT.amber]],
   }),
 };
 
 for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(OUT, `${name}.svg`), content);
 console.log(`wrote ${Object.keys(files).length} animations to public/media/services/`);
+
+// ---------------------------------------------------------------- solution scenes (720 x 480)
+
+/** Access matrix: who can reach what, with the denied cell as the point of the picture. */
+function matrix({ a, crumb, title, cols, rows, cells, note }) {
+  const gridL = 236, gridR = 664, top = 150, rowH = 52;
+  const colW = (gridR - gridL) / cols.length;
+  let body = `<rect x="24" y="24" width="672" height="432" rx="16" fill="${C.panel}" stroke="${C.line}"/>
+<circle cx="50" cy="52" r="8" fill="${a}"/><text x="66" y="57" font-size="13" font-weight="700" fill="${C.text}">kodesec</text>
+<text x="52" y="92" class="m" font-size="11" fill="${C.muted}">${esc(crumb)}</text>
+<text x="52" y="122" font-size="18" font-weight="600" fill="${C.text}">${esc(title)}</text>`;
+  cols.forEach((c, i) => {
+    body += `<text x="${gridL + colW * (i + 0.5)}" y="${top - 12}" text-anchor="middle" class="m" font-size="10" fill="${C.muted}">${esc(c)}</text>`;
+  });
+  rows.forEach((r, ri) => {
+    const y = top + ri * rowH;
+    body += `<text x="52" y="${y + rowH / 2 + 4}" font-size="12.5" fill="${C.text}">${esc(r)}</text>`;
+    cols.forEach((_, ci) => {
+      const state = cells[ri][ci];
+      const cx = gridL + colW * (ci + 0.5);
+      const cy = y + rowH / 2;
+      body += `<rect x="${gridL + colW * ci + 5}" y="${y + 5}" width="${colW - 10}" height="${rowH - 10}" rx="9" fill="${C.panel2}" stroke="${C.line}"/>`;
+      const cls = `c c${ri}${ci}`;
+      if (state === "ok") body += `<g class="${cls}">${icons.check(cx, cy, C.green, 0.9)}</g>`;
+      else if (state === "deny") body += `<g class="${cls} deny"><circle cx="${cx}" cy="${cy}" r="11" fill="${C.red}" opacity="0.18"/><path d="M${cx - 4} ${cy - 4}l8 8M${cx + 4} ${cy - 4}l-8 8" stroke="${C.red}" stroke-width="2" stroke-linecap="round"/></g>`;
+      else body += `<text class="m ${cls}" x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" fill="${C.dim}">–</text>`;
+    });
+  });
+  const noteY = top + rows.length * rowH + 30;
+  body += `<rect x="48" y="${noteY - 20}" width="616" height="40" rx="10" fill="${a}" opacity="0.1"/>
+<text x="68" y="${noteY + 5}" font-size="12" fill="${C.text}">${esc(note)}</text>`;
+  let css = ".c{opacity:0;animation:cin 7s infinite}@keyframes cin{0%{opacity:0}6%,92%{opacity:1}100%{opacity:0}}";
+  rows.forEach((_, ri) => cols.forEach((__, ci) => (css += `.c${ri}${ci}{animation-delay:${(0.3 + (ri * cols.length + ci) * 0.18).toFixed(2)}s}`)));
+  css += ".deny{transform-box:fill-box;transform-origin:center;animation:cin 7s infinite,pulse 1.6s ease-in-out infinite}@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}";
+  return svg(720, 480, body, css);
+}
+
+/** A run of stages on a rail: scope to launch, or detection to report. */
+function timeline({ a, crumb, title, steps, footer }) {
+  const x0 = 92, x1 = 640, y = 268;
+  const step = (x1 - x0) / (steps.length - 1);
+  let body = `<rect x="24" y="24" width="672" height="432" rx="16" fill="${C.panel}" stroke="${C.line}"/>
+<circle cx="50" cy="52" r="8" fill="${a}"/><text x="66" y="57" font-size="13" font-weight="700" fill="${C.text}">kodesec</text>
+<text x="52" y="92" class="m" font-size="11" fill="${C.muted}">${esc(crumb)}</text>
+<text x="52" y="122" font-size="18" font-weight="600" fill="${C.text}">${esc(title)}</text>
+<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${C.line2}" stroke-width="2"/>
+<line class="rail" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${a}" stroke-width="2"/>`;
+  steps.forEach((s, i) => {
+    const x = x0 + step * i;
+    body += `<g class="node n${i}">
+<circle cx="${x}" cy="${y}" r="17" fill="${C.panel2}" stroke="${a}" stroke-width="2"/>
+<text x="${x}" y="${y + 4}" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="${a}">${String(i + 1).padStart(2, "0")}</text>
+<text x="${x}" y="${y - 36}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.text}">${esc(s.label)}</text>
+<text x="${x}" y="${y + 44}" text-anchor="middle" class="m" font-size="10" fill="${C.muted}">${esc(s.sub)}</text></g>`;
+  });
+  body += `<rect x="48" y="366" width="616" height="44" rx="10" fill="${a}" opacity="0.1"/>
+<text x="68" y="393" font-size="12.5" fill="${C.text}">${esc(footer)}</text>`;
+  let css = `.rail{stroke-dasharray:${x1 - x0};stroke-dashoffset:${x1 - x0};animation:draw 7s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:${x1 - x0}}55%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:${x1 - x0}}}
+.node{opacity:0.25;animation:lit 7s infinite}@keyframes lit{0%{opacity:0.25}100%{opacity:1}}`;
+  steps.forEach((_, i) => (css += `.n${i}{animation-delay:${(i * 0.75).toFixed(2)}s;animation-fill-mode:forwards}`));
+  return svg(720, 480, body, css);
+}
+
+/** A request walking through services until something stops it. */
+function trace({ a, crumb, title, nodes, blockedAt, verdict }) {
+  const boxW = 132, gap = 28;
+  const startX = 24 + (672 - (nodes.length * boxW + (nodes.length - 1) * gap)) / 2;
+  const y = 180, h = 92;
+  let body = `<rect x="24" y="24" width="672" height="432" rx="16" fill="${C.panel}" stroke="${C.line}"/>
+<circle cx="50" cy="52" r="8" fill="${a}"/><text x="66" y="57" font-size="13" font-weight="700" fill="${C.text}">kodesec</text>
+<text x="52" y="92" class="m" font-size="11" fill="${C.muted}">${esc(crumb)}</text>
+<text x="52" y="122" font-size="18" font-weight="600" fill="${C.text}">${esc(title)}</text>`;
+  nodes.forEach((n, i) => {
+    const x = startX + i * (boxW + gap);
+    const stopped = i === blockedAt;
+    body += `<rect x="${x}" y="${y}" width="${boxW}" height="${h}" rx="12" fill="${C.panel2}" stroke="${stopped ? C.red : C.line}"/>
+<text x="${x + boxW / 2}" y="${y + 36}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${C.text}">${esc(n.label)}</text>
+<text x="${x + boxW / 2}" y="${y + 58}" text-anchor="middle" class="m" font-size="10" fill="${C.muted}">${esc(n.sub)}</text>`;
+    body += stopped
+      ? `<g transform="translate(${x + boxW / 2} ${y + 76})"><circle r="9" fill="${C.red}" opacity="0.18"/><path d="M-3.5 -3.5l7 7M3.5 -3.5l-7 7" stroke="${C.red}" stroke-width="1.8" stroke-linecap="round"/></g>`
+      : icons.check(x + boxW / 2, y + 76, C.green, 0.8);
+    if (i < nodes.length - 1) {
+      const ax = x + boxW, ay = y + h / 2;
+      body += `<line x1="${ax + 4}" y1="${ay}" x2="${ax + gap - 8}" y2="${ay}" stroke="${C.line2}" stroke-width="1.6"/>
+<path d="M${ax + gap - 11} ${ay - 4}l4 4-4 4" fill="none" stroke="${C.line2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  });
+  const stopX = startX + blockedAt * (boxW + gap) + boxW / 2;
+  body += `<circle class="pkt" cx="${startX + boxW / 2}" cy="${y + h / 2}" r="5" fill="${C.mint}"/>
+<rect x="48" y="330" width="616" height="48" rx="10" fill="${a}" opacity="0.1"/>
+<text x="68" y="360" font-size="12.5" fill="${C.text}">${esc(verdict)}</text>`;
+  const css = `.pkt{animation:run 6s ease-in-out infinite}
+@keyframes run{0%{transform:translateX(0);opacity:0}8%{opacity:1}60%,88%{transform:translateX(${stopX - startX - boxW / 2}px);opacity:1}100%{transform:translateX(${stopX - startX - boxW / 2}px);opacity:0}}`;
+  return svg(720, 480, body, css);
+}
+
+const solutions = {
+  fintech: hero({
+    a: ACCENT.emerald,
+    crumb: "Pentest › payments.acme.bank",
+    title: "Payment logic under test",
+    tabs: ["Overview", "Findings", "Transactions", "Report"],
+    stats: [["Flows tested", "24"], ["Logic flaws", "5"], ["Re-tested", "5"]],
+    rows: [["Transfer limit bypassed via currency switch", "HIGH", C.red], ["Refund replayed for double credit", "HIGH", C.red], ["OTP brute forced after reset", "MED", C.amber]],
+  }),
+  healthtech: matrix({
+    a: ACCENT.sky,
+    crumb: "Access control › patient records",
+    title: "Who can open which record",
+    cols: ["Own patient", "Other patient", "Export", "Audit log"],
+    rows: ["Clinician A", "Clinician B", "Support agent", "Integration key"],
+    cells: [
+      ["ok", "deny", "ok", "ok"],
+      ["ok", "deny", "deny", "ok"],
+      ["deny", "deny", "deny", "ok"],
+      ["ok", "deny", "deny", "deny"],
+    ],
+    note: "Every role replayed against every record — the gaps show up in export, not in the UI",
+  }),
+  saas: matrix({
+    a: ACCENT.violet,
+    crumb: "Isolation › multi-tenant",
+    title: "Tenant isolation, replayed",
+    cols: ["Own data", "Other tenant", "Search", "Background job"],
+    rows: ["Tenant A admin", "Tenant B user", "Trial account", "API token"],
+    cells: [
+      ["ok", "deny", "ok", "ok"],
+      ["ok", "deny", "deny", "ok"],
+      ["ok", "deny", "deny", "deny"],
+      ["ok", "deny", "ok", "deny"],
+    ],
+    note: "One query missing a tenant filter exposes every customer at once",
+  }),
+  ecommerce: trace({
+    a: ACCENT.rose,
+    crumb: "Edge › checkout",
+    title: "Card testing, stopped at the edge",
+    nodes: [
+      { label: "Bot traffic", sub: "4.1k / min" },
+      { label: "Edge rules", sub: "rate limit" },
+      { label: "Checkout", sub: "cart → pay" },
+      { label: "Payments", sub: "settlement" },
+    ],
+    blockedAt: 1,
+    verdict: "Automated card testing blocked before it reaches payments — real customers unaffected",
+  }),
+  logistics: trace({
+    a: ACCENT.amber,
+    crumb: "API › shared backend",
+    title: "One backend, three trust levels",
+    nodes: [
+      { label: "Driver app", sub: "authenticated" },
+      { label: "Mobile API", sub: "/trips/:id" },
+      { label: "Customer data", sub: "name · phone" },
+      { label: "Bulk export", sub: "19M records" },
+    ],
+    blockedAt: 2,
+    verdict: "Driver token requesting another customer's record — rejected, then alerted on",
+  }),
+  "launch-readiness": timeline({
+    a: ACCENT.emerald,
+    crumb: "Engagement › pre-launch",
+    title: "Four weeks to launch",
+    steps: [
+      { label: "Threat model", sub: "day 1–2" },
+      { label: "Pentest", sub: "week 1" },
+      { label: "Fix", sub: "week 2" },
+      { label: "Re-test", sub: "week 3" },
+      { label: "Launch", sub: "verified" },
+    ],
+    footer: "Every finding closed and re-verified before the first real user arrives",
+  }),
+  "security-questionnaires": hero({
+    a: ACCENT.violet,
+    crumb: "Vendor review › acme-enterprise",
+    title: "Security questionnaire, evidenced",
+    tabs: ["Overview", "Answers", "Evidence", "Gaps"],
+    stats: [["Questions", "148"], ["Evidenced", "141"], ["Open gaps", "7"]],
+    rows: [["Independent pentest report attached", "DONE", C.green], ["SBOM generated for all services", "DONE", C.green], ["Log retention extended to 12 months", "FIXING", C.amber]],
+  }),
+  "compliance-readiness": matrix({
+    a: ACCENT.sky,
+    crumb: "Readiness › SOC 2 · ISO 27001",
+    title: "Controls an auditor will sample",
+    cols: ["Implemented", "Evidenced", "Tested", "Owner"],
+    rows: ["Access review", "Encryption", "Logging", "Change control"],
+    cells: [
+      ["ok", "deny", "ok", "ok"],
+      ["ok", "ok", "ok", "ok"],
+      ["ok", "ok", "deny", "ok"],
+      ["ok", "deny", "deny", "ok"],
+    ],
+    note: "Gaps are usually in evidence and testing, not in the policy document",
+  }),
+  "breach-response": timeline({
+    a: ACCENT.rose,
+    crumb: "Incident › INC-2026-04",
+    title: "From alert to answer",
+    steps: [
+      { label: "Triage", sub: "hour 0" },
+      { label: "Contain", sub: "hour 2" },
+      { label: "Investigate", sub: "day 1–3" },
+      { label: "Eradicate", sub: "day 4" },
+      { label: "Report", sub: "timeline" },
+    ],
+    footer: "Containment that preserves evidence, then a timeline you can give to a regulator",
+  }),
+  "ai-products": trace({
+    a: ACCENT.amber,
+    crumb: "AI › support agent",
+    title: "Prompt injection, traced",
+    nodes: [
+      { label: "Uploaded doc", sub: "hidden text" },
+      { label: "Agent", sub: "reads context" },
+      { label: "Tool call", sub: "refund · 9,900" },
+      { label: "Ledger", sub: "write" },
+    ],
+    blockedAt: 2,
+    verdict: "Instructions hidden in a customer document tried to call a tool the user could not — denied",
+  }),
+};
+
+const SOL_OUT = path.join(process.cwd(), "public/media/solutions");
+fs.mkdirSync(SOL_OUT, { recursive: true });
+for (const [name, content] of Object.entries(solutions)) fs.writeFileSync(path.join(SOL_OUT, `${name}.svg`), content);
+console.log(`wrote ${Object.keys(solutions).length} solution scenes to public/media/solutions/`);
+
+// ---------------------------------------------------------------- careers (720 x 480)
+
+/** A terminal session: lines type in, the cursor keeps blinking. Used on /careers. */
+function terminal({ a, title, lines }) {
+  let body = `<rect x="24" y="24" width="672" height="432" rx="16" fill="${C.panel}" stroke="${C.line}"/>
+<rect x="24" y="24" width="672" height="44" rx="16" fill="${C.panel2}"/>
+<rect x="24" y="52" width="672" height="16" fill="${C.panel2}"/>
+<line x1="24" y1="68" x2="696" y2="68" stroke="${C.line}"/>
+<circle cx="52" cy="46" r="5" fill="${C.red}" opacity="0.7"/><circle cx="70" cy="46" r="5" fill="${C.amber}" opacity="0.7"/><circle cx="88" cy="46" r="5" fill="${a}" opacity="0.8"/>
+<text x="360" y="51" text-anchor="middle" class="m" font-size="11" fill="${C.muted}">${esc(title)}</text>`;
+  let y = 108;
+  lines.forEach((l, i) => {
+    const cls = `ln l${i}`;
+    if (l.cmd) {
+      body += `<text class="m ${cls}" x="52" y="${y}" font-size="13" fill="${C.text}"><tspan fill="${a}">$</tspan> ${esc(l.cmd)}</text>`;
+    } else {
+      body += `<text class="m ${cls}" x="52" y="${y}" font-size="12.5" fill="${l.dim ? C.muted : C.mint}">${esc(l.out)}</text>`;
+    }
+    y += l.gap ?? 28;
+  });
+  body += `<rect class="cur" x="52" y="${y - 12}" width="9" height="16" fill="${a}"/>`;
+  let css = `.ln{opacity:0;animation:tin 9s infinite}@keyframes tin{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+.cur{animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}`;
+  lines.forEach((_, i) => (css += `.l${i}{animation-delay:${(0.25 + i * 0.5).toFixed(2)}s}`));
+  return svg(720, 480, body, css);
+}
+
+const CAREERS_OUT = path.join(process.cwd(), "public/media/careers");
+fs.mkdirSync(CAREERS_OUT, { recursive: true });
+fs.writeFileSync(
+  path.join(CAREERS_OUT, "terminal.svg"),
+  terminal({
+    a: ACCENT.emerald,
+    title: "careers — kodesec",
+    lines: [
+      { cmd: "kodesec careers --status" },
+      { out: "open roles: 0", dim: true },
+      { out: "speculative applications: always read", gap: 36 },
+      { cmd: "kodesec careers --next" },
+      { out: "web & api penetration tester" },
+      { out: "active directory & network tester" },
+      { out: "white-box reviewer · sap security" },
+      { out: "cloud · detection & response", gap: 36 },
+      { cmd: "send cv --to careers@kodesec.com" },
+    ],
+  }),
+);
+console.log("wrote 1 careers scene to public/media/careers/");

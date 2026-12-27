@@ -119,7 +119,7 @@ This discrepancy may indicate potential visibility gaps or delayed escalation, w
 
 ![Dwell Time Reduction](/blog/shwapno-data-breach/image_6.jpeg)
 
-At [KodeSec](/services/cybersecurity), we analyze incidents like this to highlight preventable gaps. A breach of this scale typically requires multiple control failures—not just one.
+At [KodeSec](/services/offensive-security), we analyze incidents like this to highlight preventable gaps. A breach of this scale typically requires multiple control failures—not just one.
 
 ### Critical Preventive Measures
 1. **Zero Trust Architecture:** Strict identity verification and least-privilege access could have limited lateral movement.
@@ -135,13 +135,13 @@ At [KodeSec](/services/cybersecurity), we analyze incidents like this to highlig
 
 ![Security Roadmap](/blog/shwapno-data-breach/image_7.jpeg)
 
-Security-focused partners, such as [KodeSec](/services/cybersecurity), aim to reduce risk and impact through proactive security practices. Our approach includes:
+Security-focused partners, such as [KodeSec](/services/offensive-security), aim to reduce risk and impact through proactive security practices. Our approach includes:
 
-* [Secure Infrastructure Design](/services/cloud) (on-premise and cloud)
-* [Secure Software Engineering](/services/software-development/secure-software-development) and DevSecOps integration
-* [Offensive Penetration Testing](/services/cybersecurity) and internal network assessments
+* [Secure Infrastructure Design](/services/cloud-security) (on-premise and cloud)
+* [Secure Software Engineering](/services/application-security/secure-software-development) and DevSecOps integration
+* [Offensive Penetration Testing](/services/offensive-security) and internal network assessments
 * Cloud penetration testing and misconfiguration audits
-* [Quality Assurance & E2E Validation](/services/quality-assurance)
+* [Security Regression Testing](/services/offensive-security/security-regression-testing)
 * Incident response planning and tabletop simulations
 
 We focus not only on preventing breaches but also on significantly reducing attacker dwell time through improved detection and response capabilities.

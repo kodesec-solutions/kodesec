@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img">
+<style>
+text{font-family:Inter, Segoe UI, system-ui, -apple-system, sans-serif}
+.m{font-family:ui-monospace, SFMono-Regular, Consolas, Menlo, monospace}
+.ln{opacity:0;animation:tin 9s infinite}@keyframes tin{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+.cur{animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}.l0{animation-delay:0.25s}.l1{animation-delay:0.75s}.l2{animation-delay:1.25s}.l3{animation-delay:1.75s}.l4{animation-delay:2.25s}.l5{animation-delay:2.75s}.l6{animation-delay:3.25s}.l7{animation-delay:3.75s}.l8{animation-delay:4.25s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="720" height="480" rx="20" fill="#0a0f0d"/>
+<rect x="0.5" y="0.5" width="719" height="479" rx="19.5" fill="none" stroke="rgba(255,255,255,0.14)"/>
+<rect x="24" y="24" width="672" height="432" rx="16" fill="#111816" stroke="rgba(255,255,255,0.08)"/>
+<rect x="24" y="24" width="672" height="44" rx="16" fill="#161f1c"/>
+<rect x="24" y="52" width="672" height="16" fill="#161f1c"/>
+<line x1="24" y1="68" x2="696" y2="68" stroke="rgba(255,255,255,0.08)"/>
+<circle cx="52" cy="46" r="5" fill="#f87171" opacity="0.7"/><circle cx="70" cy="46" r="5" fill="#fbbf24" opacity="0.7"/><circle cx="88" cy="46" r="5" fill="#2ecc71" opacity="0.8"/>
+<text x="360" y="51" text-anchor="middle" class="m" font-size="11" fill="#7d8a83">careers — kodesec</text><text class="m ln l0" x="52" y="108" font-size="13" fill="#e6ede9"><tspan fill="#2ecc71">$</tspan> kodesec careers --status</text><text class="m ln l1" x="52" y="136" font-size="12.5" fill="#7d8a83">open roles: 0</text><text class="m ln l2" x="52" y="164" font-size="12.5" fill="#b8f5d2">speculative applications: always read</text><text class="m ln l3" x="52" y="200" font-size="13" fill="#e6ede9"><tspan fill="#2ecc71">$</tspan> kodesec careers --next</text><text class="m ln l4" x="52" y="228" font-size="12.5" fill="#b8f5d2">web &amp; api penetration tester</text><text class="m ln l5" x="52" y="256" font-size="12.5" fill="#b8f5d2">active directory &amp; network tester</text><text class="m ln l6" x="52" y="284" font-size="12.5" fill="#b8f5d2">white-box reviewer · sap security</text><text class="m ln l7" x="52" y="312" font-size="12.5" fill="#b8f5d2">cloud · detection &amp; response</text><text class="m ln l8" x="52" y="348" font-size="13" fill="#e6ede9"><tspan fill="#2ecc71">$</tspan> send cv --to careers@kodesec.com</text><rect class="cur" x="52" y="364" width="9" height="16" fill="#2ecc71"/>
+</svg>

@@ -1,15 +1,15 @@
 import {
-  Activity, ArrowRight, BookOpen, Boxes, Bug, Building2, CircleCheck, Cloud, CloudCog, Code, Compass, Container,
-  FileCode2, FlaskConical, Gauge, GitBranch, Globe, GraduationCap, Infinity as InfinityIcon, Layers, LayoutTemplate,
-  Lock, Microscope, MousePointerClick, Network, PiggyBank, Plug, Radar, Rocket, ScanSearch, Server, Shield, ShieldCheck,
+  Activity, ArrowRight, BookOpen, Bot, Boxes, Bug, Building2, CircleCheck, Cloud, CloudCog, Code, Compass, Container,
+  Database, FileCode2, FlaskConical, Gauge, GitBranch, Globe, GraduationCap, Infinity as InfinityIcon, Layers, LayoutTemplate,
+  Lock, Microscope, MousePointerClick, Network, PiggyBank, Plug, Radar, Rocket, ScanSearch, ScrollText, Server, Shield, ShieldCheck,
   Smartphone, Sparkles, TabletSmartphone, Target, Terminal, Users, Webhook, Workflow, Wrench, type LucideIcon,
 } from "lucide-react";
 
 const icons: Record<string, LucideIcon> = {
-  Activity, ArrowRight, BookOpen, Boxes, Bug, Building2, CheckCircle: CircleCheck, CheckCircle2: CircleCheck, CircleCheck,
-  Cloud, CloudCog, Code, Compass, Container, FileCode2, FlaskConical, Gauge, GitBranch, Globe, GraduationCap,
+  Activity, ArrowRight, BookOpen, Bot, Boxes, Bug, Building2, CheckCircle: CircleCheck, CheckCircle2: CircleCheck, CircleCheck,
+  Cloud, CloudCog, Code, Compass, Container, Database, FileCode2, FlaskConical, Gauge, GitBranch, Globe, GraduationCap,
   Infinity: InfinityIcon, Layers, LayoutTemplate, Lock, Microscope, MousePointerClick, Network, PiggyBank, Plug, Radar,
-  Rocket, ScanSearch, Server, Shield, ShieldCheck, Smartphone, Sparkles, TabletSmartphone, Target, Terminal, Users,
+  Rocket, ScanSearch, ScrollText, Server, Shield, ShieldCheck, Smartphone, Sparkles, TabletSmartphone, Target, Terminal, Users,
   Webhook, Workflow, Wrench,
 };
 

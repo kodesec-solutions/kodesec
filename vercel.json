@@ -54,48 +54,228 @@
   ],
   "redirects": [
     {
+      "source": "/services/cybersecurity",
+      "destination": "/services/offensive-security",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development",
+      "destination": "/services/application-security",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud",
+      "destination": "/services/cloud-security",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops",
+      "destination": "/services/application-security/devsecops-implementation",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-assurance",
+      "destination": "/services/offensive-security/security-regression-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/web-application-penetration-testing",
+      "destination": "/services/offensive-security/web-application-penetration-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/network-security-testing",
+      "destination": "/services/offensive-security/network-penetration-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/vulnerability-assessment",
+      "destination": "/services/offensive-security/vulnerability-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/cloud-security-assessment",
+      "destination": "/services/cloud-security/cloud-security-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/malware-detection-investigation",
+      "destination": "/services/defence-response/incident-response-malware-investigation",
+      "permanent": true
+    },
+    {
+      "source": "/services/cybersecurity/security-consulting",
+      "destination": "/services/defence-response/security-advisory-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/secure-software-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/custom-software-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/erp-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/crm-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/mobile-app-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/website-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/standard-web-development",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/api-design-integration",
+      "destination": "/services/application-security/secure-software-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/system-design-architecture",
+      "destination": "/services/application-security/security-architecture-threat-modelling",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/ai-integration",
+      "destination": "/services/application-security/ai-llm-application-security",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/system-updating-bug-fixing",
+      "destination": "/services/application-security/vulnerability-patching-legacy-upgrades",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud/cloud-consulting",
+      "destination": "/services/cloud-security/secure-cloud-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud/cloud-infrastructure-deployment",
+      "destination": "/services/cloud-security/secure-cloud-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud/cloud-management",
+      "destination": "/services/cloud-security/secure-cloud-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/services/cloud/cloud-cost-optimization",
+      "destination": "/services/cloud-security",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/infrastructure-automation",
+      "destination": "/services/cloud-security/iac-security-review",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/kubernetes-administration",
+      "destination": "/services/cloud-security/kubernetes-security-review",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/server-administration",
+      "destination": "/services/cloud-security/server-vm-hardening",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/monitoring-observability",
+      "destination": "/services/defence-response/detection-monitoring-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/ci-cd-pipeline-engineering",
+      "destination": "/services/application-security/secure-ci-cd-pipelines",
+      "permanent": true
+    },
+    {
+      "source": "/services/devops/devops-as-a-service",
+      "destination": "/services/application-security/devsecops-implementation",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-assurance/manual-testing",
+      "destination": "/services/offensive-security/security-regression-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-assurance/test-automation",
+      "destination": "/services/offensive-security/security-regression-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-assurance/api-testing",
+      "destination": "/services/offensive-security/api-penetration-testing",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-assurance/mobile-testing",
+      "destination": "/services/offensive-security/mobile-application-penetration-testing",
+      "permanent": true
+    },
+    {
       "source": "/services/design-engineering",
-      "destination": "/services/software-development",
+      "destination": "/services/application-security",
       "permanent": true
     },
     {
       "source": "/services/cloud-devops",
-      "destination": "/services/cloud",
+      "destination": "/services/cloud-security",
       "permanent": true
     },
     {
       "source": "/services/manual-website-penetration-testing",
-      "destination": "/services/cybersecurity/web-application-penetration-testing",
+      "destination": "/services/offensive-security/web-application-penetration-testing",
       "permanent": true
     },
     {
       "source": "/services/network-infrastructure-penetration-testing",
-      "destination": "/services/cybersecurity/network-security-testing",
+      "destination": "/services/offensive-security/network-penetration-testing",
       "permanent": true
     },
     {
       "source": "/services/website-vulnerability-scan-manual-verification",
-      "destination": "/services/cybersecurity/vulnerability-assessment",
+      "destination": "/services/offensive-security/vulnerability-assessment",
       "permanent": true
     },
     {
       "source": "/services/active-directory-security-assessment",
-      "destination": "/services/cybersecurity/network-security-testing",
+      "destination": "/services/offensive-security/network-penetration-testing",
       "permanent": true
     },
     {
       "source": "/services/secure-application-development",
-      "destination": "/services/software-development/secure-software-development",
+      "destination": "/services/application-security/secure-software-development",
       "permanent": true
     },
     {
       "source": "/services/infrastructure-automation-cloud-solutions",
-      "destination": "/services/devops/infrastructure-automation",
+      "destination": "/services/cloud-security/iac-security-review",
       "permanent": true
     },
     {
       "source": "/services/application-qa-testing",
-      "destination": "/services/quality-assurance",
+      "destination": "/services/offensive-security/security-regression-testing",
       "permanent": true
     },
     {

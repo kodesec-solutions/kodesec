@@ -1,5 +1,6 @@
 name: Ashikul Islam
 slug: ashikul-islam
+order: 4
 role: Engineering Lead
 bio: Builds secure backend systems — authentication, data storage and API isolation.
 image: /assets/Ashik.png

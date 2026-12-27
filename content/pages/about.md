@@ -1,17 +1,13 @@
 ---
 title: "About Kodesec"
-description: "KODESEC Solutions is a cybersecurity-focused engineering company delivering secure, scalable and reliable technology for startups, SMEs and enterprises."
-updated: "2026-09-28"
+description: "Kodesec Solutions is a founder-led cybersecurity company working from Dhaka and London — offensive testing, application and cloud security, and defence and response."
+updated: "2026-12-27"
 ---
 
-We specialize in cybersecurity, secure software engineering, cloud services, DevOps, and software quality assurance. Our work helps organizations design, develop, deploy, and operate resilient digital systems while reducing security risks across the technology lifecycle.
+We are a cybersecurity company, and only that. The work covers four areas — offensive security, application security, cloud and infrastructure security, and defence and response — which together follow a risk from the code a developer writes, through the environment it runs in, to the attack that eventually tests both.
 
-At KODESEC, security is treated as a core engineering requirement, not an afterthought. We integrate security into architecture, development, testing, deployment, and operations through secure engineering practices, industry-recognized standards, continuous security validation, and risk-based methodologies.
+What separates us is method. Scanners find known patterns; our engineers read the application, form a theory about how it can be abused and prove it. Every engagement ends with fixes your developers can ship and a re-test that confirms they worked.
 
-Our expertise spans Web Application and Network Penetration Testing, Vulnerability Assessment, Secure Web and Mobile Application Development, API Security and Testing, Cloud Consulting and Security, Infrastructure and DevOps Automation, CI/CD Engineering, Kubernetes, Infrastructure as Code, Software Testing, and Security Consulting.
-
-We work closely with engineering and technology teams to identify security weaknesses, improve software quality, strengthen infrastructure, establish secure development practices, and build security into modern delivery pipelines. Our approach combines engineering discipline with cybersecurity expertise to help organizations develop technology that is secure by design and resilient in production.
-
-Beyond individual projects, KODESEC is committed to contributing to a stronger cybersecurity and secure engineering ecosystem. We aim to help organizations improve their security posture, mature their development practices, manage cyber risk effectively, and build technology that can scale securely with their business.
+We also publish what we learn. The Kodesec Academy is free, written by the same people who do client work, and exists because a safer internet needs more engineers who can find and fix these bugs.
 
 **Build Smart. Build Secure. Build for the Future.**

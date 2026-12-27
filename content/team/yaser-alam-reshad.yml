@@ -1,9 +1,10 @@
 name: Yaser Alam Reshad
 slug: yaser-alam-reshad
-role: Technical Authority
-bio: Leads offensive manual penetration testing and threat modelling, with a focus on the logic flaws automated scanners miss.
+leadership: true
+order: 1
+role: Co-founder & CEO
+bio: Professional penetration tester of more than four years. Leads Kodesec's offensive work — manual web, API and network testing, and the threat modelling behind it.
 image: /assets/Reshad.jpeg
-expertise: [Offensive security, Secure software architecture, Threat modelling]
+expertise: [Penetration testing, Offensive security, Threat modelling]
 links:
   linkedin: https://www.linkedin.com/in/yaser-reshad-7b95b53a7
-  github: https://github.com/yasireshad

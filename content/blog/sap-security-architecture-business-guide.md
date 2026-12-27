@@ -20,8 +20,8 @@ cover: /blog/sap-security-architecture-business-guide/cover.png
 coverAlt: 'SAP Security Explained: Architecture, GRC and How to Protect Your Business Backbone'
 featured: false
 relatedServices:
-- cybersecurity
-- cloud
+- offensive-security
+- cloud-security
 draft: false
 ---
 

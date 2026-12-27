@@ -20,7 +20,7 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata = buildMetadata({
   description:
-    "Kodesec finds the security flaws scanners miss, builds software and cloud platforms that are secure by default, and teaches it all for free in the Kodesec Academy.",
+    "Kodesec finds the security flaws scanners miss in your apps, code and cloud, fixes them with your team and re-tests every fix. Free security academy included.",
   path: "/",
 });
 
@@ -61,8 +61,8 @@ export default function HomePage() {
               <span className="text-aurora">Deploy with confidence.</span>
             </h1>
             <p className="hero-lede mx-auto mt-7 max-w-2xl text-lg leading-relaxed md:text-xl">
-              A founder-led team of penetration testers and engineers. We find the flaws scanners miss, build software and
-              cloud platforms that are secure by default, and teach it all for free.
+              A founder-led team of penetration testers and security engineers. We find the flaws scanners miss, harden the
+              code and cloud behind them, re-test every fix, and teach it all for free.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link href="/book" className="btn btn-primary">

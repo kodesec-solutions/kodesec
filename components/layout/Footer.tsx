@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { SocialIcon } from "@/components/ui/Icon";
-import { getServices, getSite } from "@/lib/content/loaders";
+import { getServices, getSite, getSolutions } from "@/lib/content/loaders";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { ContactDetails } from "@/components/ui/ContactDetails";
 
 export default function Footer() {
   const site = getSite();
   const services = getServices();
+  const solutions = getSolutions();
   const year = new Date().getFullYear();
 
   return (
@@ -36,7 +37,12 @@ export default function Footer() {
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-8">
           {site.footer.map((col) => {
-            const links = col.links === "services" ? services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })) : col.links;
+            const links =
+              col.links === "services"
+                ? services.map((s) => ({ label: s.title, href: `/services/${s.slug}` }))
+                : col.links === "solutions"
+                  ? solutions.map((s) => ({ label: s.title, href: `/solutions/${s.slug}` }))
+                  : col.links;
             return (
               <div key={col.title}>
                 <h2 className="font-mono text-eyebrow uppercase tracking-[0.14em] text-fg-3">{col.title}</h2>

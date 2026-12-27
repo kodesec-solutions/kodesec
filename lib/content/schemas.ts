@@ -94,8 +94,34 @@ export const subServiceSchema = z.object({
   featured: z.boolean().default(false),
   badge: z.string().optional(),
   media: mediaPath.optional(),
+  /** Stage of the parent service's `flow` this sub-service acts on, matched by label. */
+  flowStage: z.string().optional(),
+  /** 40-60 word direct answer to "what is this service", quoted by answer engines. */
+  answer: z.string().min(180).max(620).optional(),
 });
 export type SubService = z.infer<typeof subServiceSchema>;
+
+/**
+ * The chain a risk travels through (code → pipeline → registry → cloud → production), drawn as
+ * connected stages on the service pages. `logos` are brand names known to components/ui/StackLogo.
+ */
+export const flowSchema = z.object({
+  title: z.string(),
+  lead: z.string(),
+  stages: z
+    .array(
+      z.object({
+        label: z.string(),
+        detail: z.string(),
+        logos: z.array(z.string()).default([]),
+        icon: z.string(),
+        kodesec: z.string().optional(),
+      }),
+    )
+    .min(3)
+    .max(6),
+});
+export type ServiceFlow = z.infer<typeof flowSchema>;
 
 export const serviceSchema = z.object({
   title: z.string(),
@@ -114,9 +140,44 @@ export const serviceSchema = z.object({
   deliverables: z.array(titled).default([]),
   technologies: z.array(z.string()).default([]),
   faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+  /** 40-60 word direct answer to "what is this practice", quoted by answer engines. */
+  answer: z.string().min(180).max(620).optional(),
+  flow: flowSchema.optional(),
   subservices: z.array(subServiceSchema).min(1),
 });
 export type ServiceFrontmatter = z.infer<typeof serviceSchema>;
+
+/**
+ * A solution page: one industry or one situation, answering a single buyer question.
+ * `question` + `answer` are the quotable pair answer engines lift, so keep the answer 40-60 words.
+ */
+export const solutionSchema = z.object({
+  title: z.string(),
+  slug,
+  kind: z.enum(["industry", "situation"]),
+  order: z.number().int(),
+  icon: z.string(),
+  accent: z.enum(accents),
+  eyebrow: z.string(),
+  /** The H1. Carries the page's primary search query. */
+  heading: z.string().max(70),
+  tagline: z.string(),
+  summary: z.string(),
+  question: z.string().min(10).max(120),
+  answer: z.string().min(180).max(620),
+  seo: z.object({ title: z.string().max(60), description: z.string().max(170) }),
+  media: mediaPath,
+  /** What makes security different here. */
+  pressures: z.array(titled).min(2),
+  /** The failure modes we actually find in this context. */
+  risks: z.array(z.string()).min(3),
+  /** What an engagement covers. */
+  checks: z.array(z.string()).min(3),
+  /** Service pages this maps to, as site paths. */
+  services: z.array(localPath).min(2),
+  faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(2),
+});
+export type SolutionFrontmatter = z.infer<typeof solutionSchema>;
 
 export const teamSchema = z.object({
   name: z.string(),
@@ -125,6 +186,9 @@ export const teamSchema = z.object({
   bio: z.string(),
   image: localPath,
   kind: z.enum(["person", "organization"]).default("person"),
+  /** Shown in the leadership block on /about, ahead of the wider team. */
+  leadership: z.boolean().default(false),
+  order: z.number().int().default(99),
   expertise: z.array(z.string()).default([]),
   links: z.record(z.string(), z.string().url()).default({}),
 });
@@ -135,6 +199,27 @@ export const pageSchema = z.object({
   description: z.string(),
   updated: isoDate,
 });
+
+/** /careers. `openRoles` is empty while we are not hiring — the page still says what we look for. */
+export const careersSchema = z.object({
+  intro: z.object({ title: z.string(), lead: z.string() }),
+  email: z.string().email(),
+  media: mediaPath,
+  /** Hero backdrop: a real photo of the team, not stock. */
+  photo: z.object({ image: localPath, alt: z.string() }),
+  hiring: z.object({ open: z.boolean(), note: z.string() }),
+  /** Office and team photos. Empty until the team adds them, and the section stays hidden. */
+  gallery: z.array(z.object({ image: localPath, alt: z.string(), caption: z.string().optional() })).default([]),
+  lookFor: z.array(titled).min(3),
+  /** Grouped options for the application dropdown. "Something else" reveals a free-text field. */
+  applyOptions: z.array(z.object({ group: z.string(), roles: z.array(z.string()).min(1) })).min(1),
+  openRoles: z
+    .array(z.object({ title: z.string(), location: z.string(), type: z.string(), summary: z.string() }))
+    .default([]),
+  futureRoles: z.array(z.object({ title: z.string(), icon: z.string(), focus: z.string(), description: z.string(), signals: z.array(z.string()).min(2) })).min(3),
+  faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(2),
+});
+export type Careers = z.infer<typeof careersSchema>;
 
 export const pricingSchema = z.object({
   intro: z.object({ title: z.string(), subtitle: z.string() }),
@@ -233,8 +318,8 @@ export const siteSchema = z.object({
   about: z.object({ video: videoSlot }).optional(),
   analytics: z.object({ gtmId: z.string().optional(), ga4Id: z.string().optional() }),
   social: z.array(link.extend({ icon: z.string() })),
-  nav: z.array(link.extend({ children: z.enum(["services", "academy"]).optional() })),
-  footer: z.array(z.object({ title: z.string(), links: z.union([z.literal("services"), z.array(link)]) })),
+  nav: z.array(link.extend({ children: z.enum(["services", "solutions", "academy"]).optional() })),
+  footer: z.array(z.object({ title: z.string(), links: z.union([z.literal("services"), z.literal("solutions"), z.array(link)]) })),
 });
 export type Site = z.infer<typeof siteSchema>;
 

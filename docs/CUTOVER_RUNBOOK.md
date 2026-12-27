@@ -64,7 +64,9 @@ Until this is filled in, `/book` shows the email fallback. Nothing breaks.
    - `/contact`: send a real test message and check the inbox
    - `/book`: book a test slot and check that it appears in Google Calendar
    - the browser console on the home page: there should be no red "Content Security Policy" errors
-   - an old URL such as `/services/manual-website-penetration-testing`: it should 301 to `/services/cybersecurity`
+   - an old URL such as `/services/manual-website-penetration-testing`: it should 301 to
+     `/services/offensive-security/web-application-penetration-testing`, and a retired v2 URL such as
+     `/services/cybersecurity` should 301 to `/services/offensive-security`
 
 ✅ Done when the preview passes every check. Fix anything by pushing to `v2`, and the preview updates.
 

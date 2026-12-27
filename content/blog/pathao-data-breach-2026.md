@@ -15,9 +15,9 @@ tags:
 - ransomware
 - dark web
 relatedServices:
-- cybersecurity
-- cloud
-- devops
+- offensive-security
+- cloud-security
+- defence-response
 cover: /blog/pathao-data-breach-2026/cover.jpeg
 coverAlt: '19 Million Users, 133 GB, 24 Hours: Inside the Pathao Breach That Shook Bangladesh'
 featured: false
@@ -160,19 +160,19 @@ A breach like this is never one mistake. It is a chain: a way in, room to move, 
 
 ![Kodesec cybersecurity services](/blog/pathao-data-breach-2026/kodesec-services.jpeg)
 
-**1. We find your way in before attackers do.** Our offensive team runs web, mobile and API [penetration testing](/services/cybersecurity/web-application-penetration-testing) against the same surface a platform like Pathao exposes to millions of users, plus cloud and Active Directory [network security assessments](/services/cybersecurity/network-security-testing). We test the admin panel, not just the customer app.
+**1. We find your way in before attackers do.** Our offensive team runs web, mobile and API [penetration testing](/services/offensive-security/web-application-penetration-testing) against the same surface a platform like Pathao exposes to millions of users, plus cloud and Active Directory [network security assessments](/services/offensive-security/network-penetration-testing). We test the admin panel, not just the customer app.
 
-**2. We lock down the cloud, not just the perimeter.** A WAF rule won't remove someone already inside your VPC. Our [cloud security assessment](/services/cybersecurity/cloud-security-assessment) audits AWS, GCP and Azure for misconfigurations, over-privileged IAM roles and leaked keys, and design segmented networks so a compromised app server cannot reach your core databases.
+**2. We lock down the cloud, not just the perimeter.** A WAF rule won't remove someone already inside your VPC. Our [cloud security assessment](/services/cloud-security/cloud-security-assessment) audits AWS, GCP and Azure for misconfigurations, over-privileged IAM roles and leaked keys, and design segmented networks so a compromised app server cannot reach your core databases.
 
 **3. We design data so one breach doesn't expose everything.** We help you split sensitive identity data (NID, licences, documents) from everyday profile data, encrypt it at field level, and expire third-party tokens. If one table leaks, it shouldn't hold a citizen's entire life.
 
 **4. We secure the admin plane.** Phishing-resistant MFA, just-in-time access and separated admin networks make 5,825 admin accounts far harder to abuse.
 
-**5. We build security into delivery.** Through DevSecOps and [CI/CD pipeline engineering](/services/devops/ci-cd-pipeline-engineering), we put secret scanning, dependency checks, container and Kubernetes security into your CI/CD pipeline, so credentials and vulnerable code never reach production.
+**5. We build security into delivery.** Through DevSecOps and [CI/CD pipeline engineering](/services/application-security/secure-ci-cd-pipelines), we put secret scanning, dependency checks, container and Kubernetes security into your CI/CD pipeline, so credentials and vulnerable code never reach production.
 
-**6. We shrink dwell time.** [Monitoring and observability](/services/devops/monitoring-observability) with SIEM, egress monitoring and anomaly alerts mean 133 GB leaving your network raises an alarm in minutes, not after a post appears on a dark web forum.
+**6. We shrink dwell time.** [Monitoring and observability](/services/defence-response/detection-monitoring-engineering) with SIEM, egress monitoring and anomaly alerts mean 133 GB leaving your network raises an alarm in minutes, not after a post appears on a dark web forum.
 
-**7. We prepare you for the worst day.** [Malware investigation](/services/cybersecurity/malware-detection-investigation), incident response playbooks, tabletop simulations and immutable backups mean that if an attacker does get in, you contain fast, communicate clearly and never depend on paying a ransom.
+**7. We prepare you for the worst day.** [Malware investigation](/services/defence-response/incident-response-malware-investigation), incident response playbooks, tabletop simulations and immutable backups mean that if an attacker does get in, you contain fast, communicate clearly and never depend on paying a ransom.
 
 Security is cheapest before the breach. Every control above costs less than one day of national headlines. [Book a call](/book) and we will scope a test around your platform.
 

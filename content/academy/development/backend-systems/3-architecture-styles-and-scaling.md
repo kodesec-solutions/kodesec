@@ -117,4 +117,4 @@ Change the architecture when a real problem demands it: a measured performance l
 - [ ] Design each feature to degrade gracefully when a dependency fails
 
 > [!TIP]
-> Planning a new platform or untangling an existing one? Our [software development services](/services/software-development) cover architecture reviews and secure-by-design builds.
+> Planning a new platform or untangling an existing one? Our [application security services](/services/application-security) cover architecture reviews and secure-by-design builds.
